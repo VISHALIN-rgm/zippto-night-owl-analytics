@@ -4,19 +4,17 @@
 
 [Open the live dashboard](https://zippto-night-owl-analytics-bv7zgz5q97juzeitnkftmb.streamlit.app/) · [Read the CFO memo and report](report.pdf) · [Review all 12 answers and SQL](answers.csv)
 
+[![Python](https://img.shields.io/badge/Python-3.13-24527a)](build.py) [![SQL](https://img.shields.io/badge/SQL-SQLite-007963)](answers.csv) [![Jupyter](https://img.shields.io/badge/Jupyter-View_executed_notebook-bd4331)](notebooks/Night_Owl_Analysis.ipynb)
+
+[![Day and night dashboard summary](assets/overview.png)](https://zippto-night-owl-analytics-bv7zgz5q97juzeitnkftmb.streamlit.app/)
+
 ## Recommendation
 
 Keep the ₹25 delivery fee and test a smaller overnight network. Start in Bengaluru, where each night order lost ₹1.77. Measure customer wait times and lost demand before reducing coverage elsewhere.
 
 From 28 September through 22 November 2026, the night service lost **₹6,31,513 in contribution** across 29,343 deliveries. Each order earned ₹48.71 before overnight store costs. At the observed volume, those costs added ₹70.23 per order.
 
-| Metric | Night | Day |
-|---|---:|---:|
-| Delivered orders | 29,343 | 144,383 |
-| Average basket | ₹475.08 | ₹575.30 |
-| Contribution per order | −₹21.52 | ₹97.17 |
-| On time | 80.31% | 66.58% |
-| Refunded share of GMV | 2.72% | 1.81% |
+![Night loss per order by city](assets/cities.png)
 
 **Hyderabad** lost the most per night order (₹52.14). **Gurugram** had the largest total night loss (₹2,65,380).
 
@@ -24,7 +22,15 @@ From 28 September through 22 November 2026, the night service lost **₹6,31,513
 
 Across all 42,000 assigned customers, including those with no orders, the waiver increased night orders per user from 0.650 to 0.747 **(+14.85%)**. Variable contribution fell by **₹12.48 per user**. The 95% interval for the change was −₹14.16 to −₹10.80. The order lift faded by week eight. Conversion and basket size showed no clear change.
 
+![Weekly experiment effects and confidence intervals](assets/experiment.png)
+
 [Experiment estimates and intervals](experiment.csv) · [City and hourly economics](economics.csv) · [Daytime order comparison](cohorts.csv)
+
+## Four-week outlook
+
+The two baselines project **14,152 to 14,280 night orders** with unchanged coverage and fees. The previous-week baseline had a lower mean absolute error, 55 versus 89 orders, across just four one-week tests.
+
+![Eight observed weeks and four projected weeks](assets/forecast.png)
 
 ## Explore the dashboard
 
@@ -36,6 +42,21 @@ Across all 42,000 assigned customers, including those with no orders, the waiver
 6. In **Ask the data**, try “Which city has the highest overall net GMV?” or “What is the night repeat rate in Mumbai?” A local rule-based parser calculates supported metrics without an external model. It defaults to night orders across all cities.
 
 ## How the numbers were built
+
+[Read the executed notebook](notebooks/Night_Owl_Analysis.ipynb) for the calculations, SQL, figures and backtests. To rerun it, install JupyterLab alongside the project requirements and open the notebook from the repository.
+
+```mermaid
+flowchart LR
+  A[Original CSV and cost files] --> B[SQLite cleaning and IST conversion]
+  B --> C[Delivered orders and shift costs]
+  B --> D[All assigned customers]
+  C --> E[Unit economics]
+  D --> F[Experiment estimates]
+  E --> G[Dashboard and report]
+  F --> G
+  E --> H[Jupyter notebook]
+  F --> H
+```
 
 The source is the Zippto Night Owl v1.1 dataset. The full 16 weeks contain 316,981 delivered orders after cleaning. The dashboard covers the eight weeks since launch. Night means midnight up to 04:00 IST, excluding 04:00.
 
