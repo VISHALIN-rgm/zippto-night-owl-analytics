@@ -1,0 +1,104 @@
+import textwrap
+pages=[]
+def page(title,tag):
+ global y
+ pages.append([])
+ y=786
+ line('ZIP P TO    /    NIGHT OWL                                      '+tag+'    /    0'+str(len(pages)),10,'B',True,34)
+ line(title,23,'B',False,46)
+def line(t,size=11,font='R',green=False,step=17):
+ global y
+ t=t.replace('\\','\\\\').replace('(','\\(').replace(')','\\)')
+ color='0 .42 .39' if green else '.06 .12 .22'
+ pages[-1].append(f'BT {color} rg /{font} {size} Tf 48 {y} Td ({t}) Tj ET')
+ y-=step
+ assert y>15,y
+def head(t):line(t,14,'B',True,24)
+def para(t):
+ for row in textwrap.wrap(t,88):line(row)
+ line('',step=7)
+def mono(t):
+ for row in t.splitlines():line(row,10,'M')
+page('Keep the fee. Narrow the night pilot.','CFO MEMO')
+head('INR 631,513 lost in eight weeks')
+para('Pause expansion. Retain a paid pilot in Bengaluru and test fewer overlapping stores in Mumbai. Consolidate Hyderabad and Gurugram only where the overnight staffing bill can actually be avoided. Review after four weeks.')
+head('1    Store coverage costs more than orders earn')
+para('Each night order generates INR 48.71 before store costs. The network handles 32.7 orders per store-night and needs 47.2 at the current mix to break even. Across 896 shifts, INR 2.06 million of fixed expense turns positive variable contribution into a loss of INR 21.52 per order. Day orders earn INR 97.17.')
+head('2    Two cities account for 84% of the loss')
+para('Hyderabad loses INR 52.14 per order and Gurugram loses INR 50.65. Bengaluru is within INR 1.77 of break-even. Start there and require positive fully loaded contribution before adding coverage.')
+head('3    Free delivery buys a temporary increase in frequency')
+para('Waiving INR 25 raises orders per assigned user by 14.85% but costs INR 12.48 per user even before shared store costs. By week eight the measured order lift is essentially zero. Conversion and basket size show no clear improvement.')
+head('What could change the decision')
+para('Closing stores may lengthen routes and erode the 80.31% night on-time rate. Compare matched catchments, track lost orders, rider cost and daytime contribution, and keep service at or above the current baseline. Eight weeks cannot establish lifetime value. Do not assume the high repeat rate pays for the waiver.')
+line('Finance review    /    28 September - 22 November 2026    /    INR',10,'B',True)
+page('From 340,249 rows to 316,981 sales','DATA QUALITY')
+head('Normalize first, then classify the local hour')
+para('102,224 raw timestamps end in Z. Add 330 minutes to those only. Leave app timestamps in IST. All repeated IDs agree on the corrected timestamp. Night is [00:00, 04:00). The launch cutoff is 28 September 2026 at local midnight.')
+para('Use the store directory for city. This resolves 102,359 raw differences including BLR, Bangalore, Bombay, Gurgaon, Hyd, case and trailing spaces. All 340,249 rows match stores. After deduplication 101,238 city labels differ from the directory.')
+head('Reconciliation across all 16 weeks')
+mono("""Stage                                     Removed       Remaining
+Raw ledger                                                340,249
+Keep first row per order ID                 3,702         336,547
+Exclude test rows                             900         335,647
+Exclude cancellations                       8,661         326,986
+Separate refund entries                    10,005         316,981
+Restrict to launch and later              143,255         173,726""")
+line('')
+para('There are 917 raw test flags. After deduplication these comprise 870 delivered and 30 cancelled rows. Strip the -R suffix and sum negative GMV as positive refund amounts. All 10,005 refunds link to delivered sales. Attribute each to the original order date and city. No refund counts as an order.')
+head('AI review and a corrected mistake')
+para('AI drafted the SQLite transformations, statistical tests and dashboard. Its first pass used DISTINCT across all columns and found only 1,133 duplicates. Comparing IDs exposed 2,569 more copies with changed city or timestamp encoding. A field comparison and a zero-conflict local timestamp check supported keeping one row per ID. The correction lowered delivered volume from 319,394 to 316,981.')
+para('Cross-checks after joins recover all 173,726 launch sales and all 29,343 night sales. Store allocations sum to exactly 16 x 56 x INR 2,300.')
+page('Night orders earn less at every stage','ECONOMICS')
+head('Average INR per delivered order')
+mono("""                              Day            Night
+Orders                    144,383           29,343
+GMV                        575.30           475.08
+Discount                    11.73            10.84
+Delivery fee                15.00            11.58
+Net revenue                138.99           113.71
+Rider                       34.81            58.00
+Packaging                    7.00             7.00
+Store                        0.00            70.23
+Contribution                97.17           -21.52""")
+line('')
+para('Net revenue equals 22% of (GMV less discounts) plus fees. Deduct the hourly rider rate, INR 7 packaging and the store share. The supplied formula treats refunds separately in net GMV and refund rate. Figures round independently.')
+para('Cross 16 enabled stores with 56 dates and left join orders. Divide INR 2,300 by volume within each store-date. Charge any empty shifts directly to city and network totals. All 896 shifts had orders. See economics.csv for each city and IST hour.')
+head('Night results by city')
+mono("""City                  Orders       CM/order       Total CM
+Bengaluru             10,070          -1.77        -17,816
+Mumbai                 8,973          -9.41        -84,422
+Gurugram               5,239         -50.65       -265,380
+Hyderabad              5,061         -52.14       -263,896""")
+line('')
+head('Demand outlook and daytime overlap')
+para('Night buyers averaged 3.439 daytime orders versus 3.437 among other assigned users. This comparison is observational and cannot establish incremental demand.')
+para('Weeks 5-8 recorded 3,538, 3,637, 3,567 and 3,538 orders. A flat four-week moving average projects 3,570 per week for 23 Nov - 20 Dec, or 14,280 total. This short baseline assumes unchanged fees and coverage. Reforecast after any intervention.')
+page('More orders, lower contribution','EXPERIMENT')
+head('Randomization and exposure')
+para('Control has 20,902 users and free delivery has 21,098. Against a 50/50 split the two-sided allocation test gives p = 0.34. Pre-launch orders are balanced. City shares differ by less than one percentage point each. Observed night fees are uniformly INR 25 in control and zero in treatment.')
+head('Free delivery minus control   /   95% intervals')
+mono('Metric          Control     Free    Change       95% interval       p')
+for row in tests:mono(row.replace(' 0.0000',' <.0001'))
+line('')
+para('All 42,000 assigned users enter the analysis, including non-buyers. Conversion is any night purchase, with differences in percentage points. Weekly rows show orders per user. Early minus late compares weeks 1-4 with 5-8 within user. The positive interaction supports fading lift. Individual weekly tests are exploratory.')
+para('Use independent arm sample variances divided by arm sizes, summed for the variance of the difference. Report two-sided normal tests and +/- 1.96 standard errors. For AOV use the user influence (sales - arm AOV x orders) / mean orders. Basket mix can shift when the waiver changes who orders.')
+head('Interpretation')
+para('Allocated CM includes shared store expenses. Those shares depend on other users, so its interval is descriptive. Variable contribution excludes fixed costs and is the better fee decision metric at constant capacity. Shared rider congestion, seasonality and a short follow-up limit extrapolation to a full rollout.')
+names=['Delivered orders | 16 weeks','Net GMV ranked | INR','Night share | %','GMV per order | INR','On time | %','Contribution per order | INR','Lowest night contribution | INR','Repeat night buyers | %','Refunded GMV | %','Duplicate rows','Raw UTC timestamps','Free / control / lift %']
+for i,s in enumerate(queries):
+ if i in (0,6):page('Business answers   /   '+('01 - 06' if not i else '07 - 12'),'SQLITE')
+ head(f'{i+1:02}   '+names[i])
+ for row in textwrap.wrap('   /   '.join(' '.join(f'{v:,.6f}' if i==11 else f'{v:,.2f}' if isinstance(v,float) else str(v) for v in r) for r in q(s)),75):line(row,11,'B')
+ for row in textwrap.wrap(s,78,break_on_hyphens=False):mono(row)
+ line('',step=15)
+objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count 6 /Kids ['+' '.join(f'{6+i*2} 0 R' for i in range(6))+'] >>']
+for font in ['Helvetica','Helvetica-Bold','Courier']:objs.append(f'<< /Type /Font /Subtype /Type1 /BaseFont /{font} >>')
+for i,p in enumerate(pages):
+ stream='\n'.join(p)+'\n'
+ objs.extend([f'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 3 0 R /B 4 0 R /M 5 0 R >> >> /Contents {7+i*2} 0 R >>',f'<< /Length {len(stream)} >>\nstream\n{stream}endstream'])
+pdf='%PDF-1.4\n';offsets=[]
+for j,obj in enumerate(objs,1):
+ offsets.append(len(pdf));pdf+=f'{j} 0 obj\n{obj}\nendobj\n'
+start=len(pdf)
+pdf+=f'xref\n0 {len(objs)+1}\n0000000000 65535 f \n'+''.join(f'{v:010} 00000 n \n' for v in offsets)+f'trailer\n<< /Size {len(objs)+1} /Root 1 0 R >>\nstartxref\n{start}\n%%EOF'
+Path('report.pdf').write_bytes(pdf.encode('ascii'))

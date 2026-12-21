@@ -1,4 +1,3 @@
-import re
 import pandas as pd
 import numpy as np
 import math
@@ -57,7 +56,9 @@ else:st.sidebar.caption('Full launch cohort · independent of order filters')
 if page=='Overview':
  hero('NETWORK DECISION','Night delivery lost ₹6.32 lakh in eight weeks','All cities · ₹21.52 lost per night order versus ₹97.17 earned by day. Keep the fee and test narrower coverage.')
  st.caption('Filtered results below · Night covers 00:00–03:59 IST · Contribution includes allocated store costs.')
- cards({k:f'{v:,.2f}' if k!='Orders' else f'{v:,}' for k,v in summary(x).items()})
+ metrics=list(summary(x).items())
+ for start in (0,3):
+  cards({k:f'{v:,.2f}' if k!='Orders' else f'{v:,}' for k,v in metrics[start:start+3]})
  st.caption('Repeat counts buyers with 2+ deliveries within each selection. GMV is before refunds.')
  table(group(x,['band']).round(2))
  a,b=st.columns(2)
@@ -140,11 +141,11 @@ elif page=='Forecast':
 else:
  from questions import answer
  hero('ASK THE DATA','Explore the launch in plain English','Local question matching with live calculations. Defaults to night orders across all cities. No external AI service.')
- for prompt in ['Which city loses the most money?','What if rider costs decrease by 10%?','How many orders to break even in Mumbai?','Should we discontinue free delivery?']:
+ for prompt in ['Which city loses the most money?','Which city has the highest overall net GMV?','What if rider costs decrease by 10%?','How many orders to break even in Mumbai?','Should we discontinue free delivery?']:
   if st.button(prompt):st.session_state.setdefault('history',[]).append(prompt)
  prompt=st.chat_input('Ask about orders, margin, AOV, repeat, refunds, forecast or fees')
  if prompt:st.session_state.setdefault('history',[]).append(prompt)
  for prompt in st.session_state.get('history',[])[-5:]:
   st.chat_message('user').write(prompt)
-  st.chat_message('assistant').write(answer(prompt,data,exp))
+  st.chat_message('assistant').text(answer(prompt,data,exp))
 

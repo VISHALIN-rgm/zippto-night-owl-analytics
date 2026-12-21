@@ -1,41 +1,74 @@
 # Zippto Night Owl
 
-Read report.pdf for the CFO memo, reconciliation, economics, randomized trial and twelve answers. The source is Zippto v1.1. No raw files are included.
+**Should Zippto keep midnight delivery and waive the delivery fee?**
 
-## Reproduce
+[Open the live dashboard](https://zippto-night-owl-analytics-bv7zgz5q97juzeitnkftmb.streamlit.app/) · [Read the CFO memo and report](report.pdf) · [Review all 12 answers and SQL](answers.csv)
 
-From this directory run `python build.py PATH_TO_EXTRACTED_DATA` with Python 3.11+ and the original CSV and JSON files in that directory. SQLite runs in memory. build.py contains the transformation SQL, numbered queries and user-level tests. report.py builds the six-page report. answers.csv gives the same SQL against the in-memory tables. economics.csv gives the hourly city bridge. The flat forecast and memo are written for this snapshot.
+## Recommendation
 
-## Explore
+Keep the ₹25 delivery fee and test a smaller overnight network. Start in Bengaluru, where each night order lost ₹1.77. Measure customer wait times and lost demand before reducing coverage elsewhere.
 
-The six-page dashboard runs in Streamlit. The HTML file is a limited overview only. Open preview.html in recent Chrome or Edge for the self-contained snapshot. For Streamlit run `python -m pip install -r requirements.txt` then `python -m streamlit run app.py`. To deploy, use app.py as the entry point with requirements.txt and dashboard.csv.gz at repository root. The compressed extract uses surrogate buyer numbers for repeat calculations. Both dashboard formats contain order-level metrics. Check redistribution rights before sharing.
+From 28 September through 22 November 2026, the night service lost **₹6,31,513 in contribution** across 29,343 deliveries. Each order earned ₹48.71 before overnight store costs. At the observed volume, those costs added ₹70.23 per order.
 
-## Submission draft
+| Metric | Night | Day |
+|---|---:|---:|
+| Delivered orders | 29,343 | 144,383 |
+| Average basket | ₹475.08 | ₹575.30 |
+| Contribution per order | −₹21.52 | ₹97.17 |
+| On time | 80.31% | 66.58% |
+| Refunded share of GMV | 2.72% | 1.81% |
 
-The dashboard compares night and day demand, service and contribution across four cities.  
-Python and SQLite reconcile timestamps, refunds and store costs and measure the waiver across 42,000 assigned users.  
-Next, test paid delivery with fewer overlapping stores and track service quality and incremental contribution.
+**Hyderabad** lost the most per night order (₹52.14). **Gurugram** had the largest total night loss (₹2,65,380).
 
-Review the AI-assisted work and contest eligibility before certifying. Publish only authorized files, use genuine commits and verify the report and deployed app in a signed-out window.
+## Did free delivery work?
 
-## Independent checks
+Across all 42,000 assigned customers, including those with no orders, the waiver increased night orders per user from 0.650 to 0.747 **(+14.85%)**. Variable contribution fell by **₹12.48 per user**. The 95% interval for the change was −₹14.16 to −₹10.80. The order lift faded by week eight. Conversion and basket size showed no clear change.
 
-Use Python 3.13 with the pinned dependencies. From this directory run `python verify.py PATH_TO_EXTRACTED_DATA` for a pandas cross-check of all 12 SQLite answers using the last duplicate instead of the first. Run `python test_dashboard.py` for the local Streamlit smoke test. These tests do not verify a public deployment.
+[Experiment estimates and intervals](experiment.csv) · [City and hourly economics](economics.csv) · [Daytime order comparison](cohorts.csv)
 
-## Dashboard walkthrough
+## Explore the dashboard
 
-Run from the extracted project directory with Python 3.13.
+1. In **Overview**, select **Night** under Period. Compare cities, then drill down by hour. Repeat rate counts buyers with at least two orders in the selected group.
+2. In **Unit economics**, keep Night selected and reduce rider costs by 10%. The loss falls to ₹15.72 per order at fixed volume. The simulator holds allocated store spend constant.
+3. In **Fee experiment**, compare weekly differences and 95% intervals. This view always includes the full assigned cohort.
+4. In **Customers**, compare purchase frequency. Night buyers and other users placed nearly identical numbers of daytime orders. This is an observational comparison.
+5. In **Forecast**, compare two four-week scenarios. Carrying forward week eight gives 14,152 orders. The recent four-week average gives 14,280. Only four one-step backtests were available.
+6. In **Ask the data**, try “Which city has the highest overall net GMV?” or “What is the night repeat rate in Mumbai?” A local rule-based parser calculates supported metrics without an external model. It defaults to night orders across all cities.
 
-```
+## How the numbers were built
+
+The source is the Zippto Night Owl v1.1 dataset. The full 16 weeks contain 316,981 delivered orders after cleaning. The dashboard covers the eight weeks since launch. Night means midnight up to 04:00 IST, excluding 04:00.
+
+- Convert UTC timestamps to IST, resolve city names from stores and keep one row per order ID. Remove tests and cancellations.
+- Match each negative refund to its original sale. Subtract refunds for net GMV. Use the supplied cost-sheet formula for contribution.
+- Calculate revenue as 22% × (GMV − discount) + delivery fees. Deduct hourly rider cost, ₹7 packaging and ₹2,300 per enabled store-night. All 896 scheduled shifts had orders.
+- Allocate each shift across its orders before applying dashboard filters. For the fee decision, compare contribution before shared store costs.
+
+## Run locally
+
+Use Python 3.13. Run these commands from the repository root in a fresh virtual environment.
+
+```sh
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-1. Select Night on Overview and compare total losses with losses per order. Gurugram loses the most in total. Hyderabad loses the most per order.
-2. Keep Night selected in Unit economics. Reduce rider costs by 10%. The loss shrinks to INR 15.72 per order at constant volume.
-3. Compare experiment confidence intervals and the weekly decline. This page includes all assigned users regardless of order filters.
-4. Explore customer segments. The daytime comparison uses the complete cohort.
-5. Compare the four-week average with the previous-week forecast. The previous week wins on one-step error in the four available trials.
-6. Ask the data uses local rules and calculations. Try the suggested questions or ask for one metric in one city. It defaults to nights. Check the scope shown with the result. There is no LLM or external API.
+The app uses the included compressed order extract and summary files. No API key or original ZIP is needed. [Download the offline preview](preview.html) for a limited overview.
 
-The public app needs app.py, questions.py, requirements.txt, dashboard.csv.gz, experiment.csv, cohorts.csv, answers.csv and report.pdf together. The report, headline text and forecast dates describe the original launch snapshot.
+## Reproduce and verify
+
+Extract the original v1.1 ZIP outside the repository. Replace the example path with the directory containing orders.csv. The build regenerates the CSVs, dashboard extract and PDF in the current directory.
+
+```sh
+python build.py "path/to/extracted-data"
+python verify.py "path/to/extracted-data"
+python test_dashboard.py
+```
+
+[build.py](build.py) runs the SQLite queries and experiment calculations. [report.py](report.py) renders the PDF. The memo and dashboard headlines describe this specific snapshot. Review them before reusing the code with other data.
+
+[verify.py](verify.py) independently recalculates all 12 answers in pandas using the last duplicate instead of the first. [test_dashboard.py](test_dashboard.py) checks the six pages, filters, simulator and question responses.
+
+## AI assistance
+
+AI helped draft the SQL, dashboard and report. An initial whole-row deduplication missed 2,569 repeated IDs with different city labels or timestamp formats. Comparing normalized timestamps and checking the answers independently exposed and corrected that error. See page 2 of the report for the audit trail.
