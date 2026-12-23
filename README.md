@@ -8,6 +8,10 @@ Keep the ₹25 fee and test fewer overlapping store shifts in Bengaluru. Free de
 
 [Explore the dashboard](https://zippto-night-owl-analytics-bv7zgz5q97juzeitnkftmb.streamlit.app/) · [Read the CFO report](reports/report.pdf) · [Follow the analysis](notebooks/Night_Owl_Analysis.ipynb) · [View all 12 SQL answers](reports/answers.csv)
 
+![Night delivery lost ₹21.52 per order. Bengaluru had the smallest loss at ₹1.77.](assets/night-economics.png)
+
+**Read the chart from left to right.** Shorter city bars mean smaller losses. The right panel compares actual orders with the volume needed to pay for a shift. Open the [live Streamlit dashboard](https://zippto-night-owl-analytics-bv7zgz5q97juzeitnkftmb.streamlit.app/) to change the filters without installing software.
+
 ## Business problem
 
 Zippto launched delivery from midnight to 4 a.m. IST in Bengaluru, Mumbai, Hyderabad and Gurugram. Each open store cost ₹2,300 per night regardless of demand. Management needed to decide whether to keep overnight coverage, where to adjust staffing and whether extra orders could pay for free delivery.
