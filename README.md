@@ -2,9 +2,24 @@
 
 **Should Zippto keep midnight delivery and waive the ₹25 fee?**
 
-Keep the fee and test a smaller overnight network in Bengaluru. Across four cities, night deliveries generated **₹14.29 lakh before overnight staffing**. Staffing cost ₹20.61 lakh, leaving a **₹6.32 lakh contribution loss**. Free delivery increased orders but reduced contribution per assigned customer.
+Keep the fee and test whether Bengaluru can stay profitable with fewer overlapping shifts. Across four cities, night deliveries generated **₹14.29 lakh before overnight staffing**. Staffing cost ₹20.61 lakh, leaving a **₹6.32 lakh contribution loss**. Free delivery increased orders but reduced contribution per assigned customer.
 
 [Explore the dashboard](https://zippto-night-owl-analytics-bv7zgz5q97juzeitnkftmb.streamlit.app/) · [Follow the notebook](notebooks/Night_Owl_Analysis.ipynb) · [Read the CFO memo](report.pdf) · [Review 12 answers and SQL](answers.csv)
+
+## Why start in Bengaluru?
+
+The network average hides two different decisions. Bengaluru could cover existing shifts with the ₹25 fee. Mumbai has much less room for error. Hyderabad and Gurugram would need large increases in paid demand to cover current staffing.
+
+| City | ₹25 fee | Free delivery | ₹25 fee under stress |
+|---|---:|---:|---:|
+| Bengaluru | +₹31,296 | −₹72,322 | **+₹3,256** |
+| Mumbai | +₹7,366 | −₹85,305 | −₹17,719 |
+| Hyderabad | −₹1,01,111 | −₹1,62,281 | −₹1,15,893 |
+| Gurugram | −₹1,10,362 | −₹1,58,599 | −₹1,24,561 |
+
+These are four-week contribution scenarios after staffing. The stress case assumes 5% fewer paid orders and ₹3 more rider cost per remaining delivery. At unchanged cost per delivery, Bengaluru can absorb a 10.8% decline in projected paid orders before breaking even. Mumbai can absorb only 2.8%.
+
+**Try it in the dashboard.** Open **Forecast → City stress test**. Set demand to −5% and extra rider cost to ₹3, then reset both to zero. Each city uses the same network assignment weights as the network total, with delivery location defined by store city. These estimates assume the recent customer mix persists. They do not establish how many orders a store closure would lose.
 
 ## What the analysis covers
 
@@ -107,7 +122,7 @@ At the trial mix, volume must rise **44.18%** to cover store costs at unchanged 
 
 ## How the numbers were built
 
-[Read the executed notebook](notebooks/Night_Owl_Analysis.ipynb) for the calculations, SQL, figures and backtests. To rerun it, run the following commands from the project root after installing the requirements. Select **Run All**. For the raw SQL path, put the original files in `data/` or set `NIGHT_OWL_DATA` to their directory. Without them, the notebook uses the launch extract and labels saved results.
+[Read the executed notebook](notebooks/Night_Owl_Analysis.ipynb) for the calculations, SQL, figures and backtests. Use the following commands from the project root after installing the requirements. Select **Run All**. For the raw SQL path, put the original files in `data/` or set `NIGHT_OWL_DATA` to their directory. Without them, the notebook uses the launch extract and labels saved results.
 
 ```sh
 python -m pip install jupyterlab

@@ -58,7 +58,7 @@ if page in ['Overview','Unit economics','Customers']:
 if page=='Overview':
  hero('NETWORK DECISION','Night delivery lost ₹6.32 lakh in eight weeks','All cities · ₹21.52 lost per night order versus ₹97.17 earned by day. Keep the fee and test narrower coverage.')
  st.caption('Filtered results below · Night covers 00:00–03:59 IST · Contribution includes allocated store costs.')
- st.info('Eight-week decision · Keep the ₹25 fee. Test fewer overlapping shifts in Bengaluru. Expand only after positive contribution and stable on-time delivery.')
+ st.info('Why Bengaluru? With the ₹25 fee and unchanged coverage, four-week contribution is projected at +₹31,296 there and +₹7,366 in Mumbai. Open Forecast to test demand and rider costs.')
  with st.expander('How to read the metrics'):
   st.write('GMV is gross order value before refunds. AOV is GMV divided by deliveries. CM is contribution after rider, packaging and allocated overnight store costs. On time means delivered within promised minutes. Repeat is the share of selected buyers with two or more selected orders.')
  metrics=list(summary(x).items())
@@ -165,6 +165,21 @@ elif page=='Forecast':
  st.dataframe(cases,hide_index=True)
  st.caption('Scale weeks 5–8 orders and variable contribution in each arm to 42,000 assigned users, then deduct ₹1,030,400 for 448 shifts. Assumes unchanged capacity and behaviour. The fading lift could make free demand lower.')
  st.download_button('Download policy scenarios',cases.to_csv(index=False),'policy.csv')
+ st.subheader('City stress test')
+ st.write('Which cities could cover staffing if demand or rider costs changed? Both sliders apply to both policies. Set both to zero for the base case.')
+ from planning import city_policy
+ left,right=st.columns(2)
+ change=left.slider('Demand change (%)',-30,30,-5)
+ extra=right.slider('Extra rider cost per delivery (₹)',0,15,3)
+ impact=city_policy(data,change,extra)[['Paid','Free']]
+ plot=impact.reset_index().melt('city',var_name='Policy',value_name='Contribution')
+ bars=alt.Chart(plot).mark_bar().encode(y=alt.Y('city:N',title=None,sort=impact.index.tolist()),yOffset='Policy:N',x=alt.X('Contribution:Q',title='Four-week contribution after staffing (₹)'),color=alt.Color('Policy:N',scale=alt.Scale(domain=['Paid','Free'],range=['#087e78','#be6139'])),tooltip=['city','Policy',alt.Tooltip('Contribution:Q',format=',.0f')])
+ show(bars+alt.Chart(pd.DataFrame({'zero':[0]})).mark_rule(color='#88939f').encode(x='zero:Q'),260)
+ winners=', '.join(impact.index[impact.Paid>0]) or 'None'
+ st.write(f'Cities with positive contribution under the ₹25 fee · {winners}')
+ st.caption('All cities, weeks 5–8. Multiply each arm’s orders and variable contribution by 42,000 divided by its assigned users. Apply the demand change after adjusting rider costs. Keep ₹257,600 in staffing per city. These assumptions do not measure the effect of closing a store.')
+ st.download_button('Download city comparison',impact.round(2).to_csv(),f'cities_demand_{change}_cost_{extra}.csv')
+
 else:
  from questions import answer
  hero('ASK THE DATA','Explore the launch in plain English','Local question matching with live calculations. Defaults to night orders across all cities. No external AI service.')

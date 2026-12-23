@@ -12,3 +12,19 @@ def plan(data):
     return t,scores,pd.DataFrame(rows,columns=['Policy','Observed orders','Projected orders','Contribution (INR)'])
 if __name__=='__main__':
     for frame in plan(pd.read_csv('dashboard.csv.gz')): print(frame)
+
+def city_policy(data, demand_change=0, extra_rider_cost=0):
+    """Allocate the network scenarios by store city at unchanged staffing."""
+    recent = data.loc[(data.hr < 4) & data.wk.between(5, 8)].copy()
+    recent['variable'] = recent.cm + recent.fixed
+    fixed = recent.groupby('city').fixed.sum()
+    result = pd.DataFrame(index=fixed.index)
+    for arm, assigned, label in [('control', 20902, 'Paid'), ('free_delivery', 21098, 'Free')]:
+        group = recent.loc[recent.arm == arm].groupby('city')
+        orders = group.size() * 42000 / assigned
+        variable = group.variable.sum() * 42000 / assigned
+        if label == 'Paid':
+            result['Paid orders'] = orders
+            result['Paid break-even change %'] = 100 * (fixed / variable - 1)
+        result[label] = (variable - orders * extra_rider_cost) * (1 + demand_change/100) - fixed
+    return result.sort_values('Paid', ascending=False)

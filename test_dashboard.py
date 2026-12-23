@@ -39,3 +39,18 @@ for prompt,expected in [
  assert expected in result,(prompt,result)
  print(result)
 
+
+from planning import city_policy, plan
+base = city_policy(data)
+stress = city_policy(data, -5, 3)
+assert list(base.index[base.Paid > 0]) == ['Bengaluru', 'Mumbai']
+assert list(stress.index[stress.Paid > 0]) == ['Bengaluru']
+assert list(base[['Paid','Free']].sum().round()) == list(plan(data)[2]['Contribution (INR)'])
+a.radio[0].set_value('Forecast').run()
+check()
+assert [widget.value for widget in a.slider] == [-5, 3]
+a.slider[0].set_value(0)
+a.slider[1].set_value(0).run()
+check()
+assert any('Bengaluru, Mumbai' in item.value for item in a.markdown)
+print('City stress test passed')
