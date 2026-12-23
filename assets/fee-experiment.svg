@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="460" viewBox="0 0 1100 460"><rect width="1100" height="460" fill="#f2f6fa" rx="14"/>
+<text x="36" y="42" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#006963">NIGHT OWL    /    FEE EXPERIMENT                                        28 SEP – 22 NOV 2026    ·    IST</text>
+<rect x="34" y="64" width="250" height="92" rx="9" fill="#ffffff"/>
+<text x="50" y="92" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#152f47">Assigned customers</text>
+<text x="50" y="134" font-family="Segoe UI,Arial,sans-serif" font-size="32" font-weight="700" fill="#123654">42,000</text>
+<rect x="294" y="64" width="250" height="92" rx="9" fill="#ffffff"/>
+<text x="310" y="92" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#152f47">Repeat night buyers</text>
+<text x="310" y="134" font-family="Segoe UI,Arial,sans-serif" font-size="32" font-weight="700" fill="#123654">85.72%</text>
+<rect x="554" y="64" width="250" height="92" rx="9" fill="#ffffff"/>
+<text x="570" y="92" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#152f47">Orders per user</text>
+<text x="570" y="134" font-family="Segoe UI,Arial,sans-serif" font-size="32" font-weight="700" fill="#123654">+14.85%</text>
+<rect x="814" y="64" width="250" height="92" rx="9" fill="#ffffff"/>
+<text x="830" y="92" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#152f47">Contribution per user</text>
+<text x="830" y="134" font-family="Segoe UI,Arial,sans-serif" font-size="32" font-weight="700" fill="#963c27">−₹12.48</text>
+<text x="36" y="200" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" fill="#152f47">Extra night orders per 1,000 assigned customers</text>
+<text x="760" y="200" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#152f47">Free minus paid  ·  95% intervals</text>
+<text x="44" y="419.0" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#152f47">-10</text>
+<path d="M85 413.0 H1050" stroke="#d2dee6"/>
+<text x="44" y="380.0" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#152f47">0</text>
+<path d="M85 374.0 H1050" stroke="#506b81"/>
+<text x="44" y="341.0" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#152f47">10</text>
+<path d="M85 335.0 H1050" stroke="#d2dee6"/>
+<text x="44" y="302.0" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#152f47">20</text>
+<path d="M85 296.0 H1050" stroke="#d2dee6"/>
+<text x="44" y="263.0" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#152f47">30</text>
+<path d="M85 257.0 H1050" stroke="#d2dee6"/>
+<text x="44" y="224.0" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#152f47">40</text>
+<path d="M85 218.0 H1050" stroke="#d2dee6"/>
+<path d="M140 287.277775781926 V234.29988371884914 M133 287.277775781926 h14 M133 234.29988371884914 h14" stroke="#00877e" stroke-width="3"/><circle cx="140" cy="260.78882975038755" r="6" fill="#143855"/>
+<text x="114" y="442" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#152f47">Week 1</text>
+<path d="M262 315.85465941657543 V264.8408589683646 M255 315.85465941657543 h14 M255 264.8408589683646 h14" stroke="#00877e" stroke-width="3"/><circle cx="262" cy="290.34775919247" r="6" fill="#143855"/>
+<text x="236" y="442" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#152f47">Week 2</text>
+<path d="M384 359.75754480584834 V308.2689230721505 M377 359.75754480584834 h14 M377 308.2689230721505 h14" stroke="#00877e" stroke-width="3"/><circle cx="384" cy="334.0132339389994" r="6" fill="#143855"/>
+<text x="358" y="442" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#152f47">Week 3</text>
+<path d="M506 354.05522738798857 V305.0277885786449 M499 354.05522738798857 h14 M499 305.0277885786449 h14" stroke="#00877e" stroke-width="3"/><circle cx="506" cy="329.5415079833167" r="6" fill="#143855"/>
+<text x="480" y="442" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#152f47">Week 4</text>
+<path d="M628 366.771147160679 V317.53142755571 M621 366.771147160679 h14 M621 317.53142755571 h14" stroke="#00877e" stroke-width="3"/><circle cx="628" cy="342.1512873581945" r="6" fill="#143855"/>
+<text x="602" y="442" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#152f47">Week 5</text>
+<path d="M750 359.1364037967877 V309.36599825552366 M743 359.1364037967877 h14 M743 309.36599825552366 h14" stroke="#00877e" stroke-width="3"/><circle cx="750" cy="334.2512010261557" r="6" fill="#143855"/>
+<text x="724" y="442" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#152f47">Week 6</text>
+<path d="M872 375.19180870593954 V325.1328101730622 M865 375.19180870593954 h14 M865 325.1328101730622 h14" stroke="#00877e" stroke-width="3"/><circle cx="872" cy="350.16230943950086" r="6" fill="#143855"/>
+<text x="846" y="442" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#152f47">Week 7</text>
+<path d="M994 398.63503656107264 V349.55464376021945 M987 398.63503656107264 h14 M987 349.55464376021945 h14" stroke="#00877e" stroke-width="3"/><circle cx="994" cy="374.0948401606461" r="6" fill="#143855"/>
+<text x="968" y="442" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#152f47">Week 8</text>
+</svg>

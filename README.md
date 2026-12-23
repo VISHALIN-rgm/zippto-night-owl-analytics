@@ -12,13 +12,36 @@ Keep the ₹25 fee and test fewer overlapping store shifts in Bengaluru. Free de
 
 Zippto launched delivery from midnight to 4 a.m. IST in Bengaluru, Mumbai, Hyderabad and Gurugram. Each open store cost ₹2,300 per night regardless of demand. Management needed to decide whether to keep overnight coverage, where to adjust staffing and whether extra orders could pay for free delivery.
 
-## Analysis steps
+## How the analysis works
+
+```mermaid
+flowchart TD
+ A[340,249 transaction rows] --> B[Clean IDs, cities, timestamps and refunds]
+ B --> C[316,981 deliveries over 16 weeks]
+ C --> D[173,726 deliveries since launch]
+ D --> E[29,343 night orders]
+ D --> F[144,383 daytime orders]
+ E --> G[Can overnight shifts pay for themselves?]
+ H[896 store shifts] --> G
+ E --> I[Does free delivery pay for itself?]
+ J[42,000 assigned customers] --> I
+ F --> K[Compare daytime and night service]
+ E --> K
+```
+
+The three branches answer different questions. **Store shifts** determine whether delivery volume covers staffing. **Assigned customers** measure the effect of the fee waiver, including people who placed no orders. **Delivered orders** let us compare basket size, speed and contribution across periods.
+
+<details>
+<summary>Five analysis steps and validation checks</summary>
+
 
 1. **Clean the transactions.** Remove 3,702 duplicate rows by order ID, exclude tests and cancellations, match refunds to sales and convert UTC timestamps to IST. This leaves 316,981 deliveries across 16 weeks.
 2. **Compare day and night.** Use the eight weeks after launch to compare basket size, on-time delivery, refunds and repeat purchases by city and hour.
 3. **Calculate contribution.** Apply the supplied 22% goods margin to sales after discounts, add delivery fees and subtract rider costs, packaging and each order’s share of overnight staffing. Account for all 896 scheduled shifts.
 4. **Test the fee waiver.** Compare all 42,000 randomly assigned customers, including those who placed no orders. Measure the change in orders and contribution per customer before shared staffing costs.
 5. **Test the recommendation.** Compare two demand forecasts against weeks 5–8, then vary demand and rider costs by city. Independently verify all 12 SQLite answers with pandas.
+
+</details>
 
 ## What the data showed
 
@@ -33,7 +56,15 @@ Across four cities, Zippto delivered 29,343 night orders from 28 September to 22
 
 At the observed mix of orders and fees, stores averaged **32.7 orders per night** and needed **47.2** to break even. The extra orders from free delivery did not cover the forgone fees. The estimated decline in contribution per assigned customer was ₹10.80 to ₹14.16 at 95% confidence.
 
-## Proposed solution
+## Did free delivery change customer behaviour?
+
+![Weekly free-delivery effect with 95% intervals, falling from 29 extra orders per 1,000 customers to approximately zero](assets/fee-experiment.svg)
+
+**How to read the chart.** Each dot compares the free and paid groups for one week. The vertical bars show 95% confidence intervals. The waiver generated about 29 extra orders per 1,000 assigned customers in week one. By week eight, the estimated difference was close to zero.
+
+The top row summarizes all eight weeks. Repeat rate counts night buyers with at least two orders. The last two figures compare free delivery with paid delivery per assigned customer, before shared staffing costs.
+
+## Recommended four-week pilot for Zippto’s operations team
 
 **Keep the fee and run a four-week Bengaluru pilot.**
 
@@ -47,26 +78,16 @@ The scenario holds staffing constant. It cannot tell us how much demand would di
 | Weeks 2–3 | Reduce overlapping shifts in pilot areas only. Track lost orders, staffing savings and delivery times against comparison areas. |
 | Week 4 | Expand only if contribution after staffing is positive and on-time delivery meets the local baseline. Restore coverage if service deteriorates. |
 
-<details>
-<summary>View the data flow</summary>
+## Explore the dashboard
 
-
-```mermaid
-flowchart TD
-    A[Raw transactions] --> B[Remove duplicate IDs and tests]
-    B --> C[Match refunds and convert timestamps to IST]
-    C --> D[316,981 deliveries over 16 weeks]
-    D --> E[Eight launch weeks]
-    E --> F[Store and rider costs]
-    E --> G[Fee experiment]
-    H[All 42,000 assigned customers] --> G
-    E --> I[Demand forecasts]
-    F --> J[Dashboard and CFO report]
-    G --> J
-    I --> J
-```
-
-</details>
+| Question | Open this view |
+|---|---|
+| Where are losses concentrated? | **Overview** → select Night and drill into a city by hour. |
+| How would lower rider costs affect the result? | **Unit economics** → adjust the rider cost slider. |
+| Did the waiver attract new buyers? | **Fee experiment** → compare conversion and the weekly intervals. |
+| Do night buyers also shop more during the day? | **Customers** → compare daytime order frequency. |
+| Which cities could withstand higher costs? | **Forecast** → change demand and rider costs. |
+| Which city loses the most per night order? | **Ask the data** → enter this question. |
 
 ## Run locally
 
