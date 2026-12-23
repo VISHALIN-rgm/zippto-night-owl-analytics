@@ -1,12 +1,26 @@
 # Zippto Night Owl
 
-**Should Zippto offer free delivery from midnight to 4 a.m.?**
+**Can midnight delivery cover its costs, and would waiving the ₹25 fee help?**
+
+## Summary
 
 Keep the ₹25 fee and test fewer overlapping store shifts in Bengaluru. Free delivery increased night orders per assigned customer by **14.85%**, but reduced contribution before staffing by **₹12.48 per customer**.
 
 [Explore the dashboard](https://zippto-night-owl-analytics-bv7zgz5q97juzeitnkftmb.streamlit.app/) · [Read the CFO report](reports/report.pdf) · [Follow the analysis](notebooks/Night_Owl_Analysis.ipynb) · [View all 12 SQL answers](reports/answers.csv)
 
-## Why night delivery lost money
+## Business problem
+
+Zippto launched delivery from midnight to 4 a.m. IST in Bengaluru, Mumbai, Hyderabad and Gurugram. Each open store cost ₹2,300 per night regardless of demand. Management needed to decide whether to keep overnight coverage, where to adjust staffing and whether extra orders could pay for free delivery.
+
+## Analysis steps
+
+1. **Clean the transactions.** Remove 3,702 duplicate rows by order ID, exclude tests and cancellations, match refunds to sales and convert UTC timestamps to IST. This leaves 316,981 deliveries across 16 weeks.
+2. **Compare day and night.** Use the eight weeks after launch to compare basket size, on-time delivery, refunds and repeat purchases by city and hour.
+3. **Calculate contribution.** Apply the supplied 22% goods margin to sales after discounts, add delivery fees and subtract rider costs, packaging and each order’s share of overnight staffing. Account for all 896 scheduled shifts.
+4. **Test the fee waiver.** Compare all 42,000 randomly assigned customers, including those who placed no orders. Measure the change in orders and contribution per customer before shared staffing costs.
+5. **Test the recommendation.** Compare two demand forecasts against weeks 5–8, then vary demand and rider costs by city. Independently verify all 12 SQLite answers with pandas.
+
+## What the data showed
 
 Across four cities, Zippto delivered 29,343 night orders from 28 September to 22 November 2026. Each contributed ₹48.71 before overnight staffing. Staffing cost ₹70.23 per order, leaving a **₹6.32 lakh loss** over eight weeks.
 
@@ -17,13 +31,25 @@ Across four cities, Zippto delivered 29,343 night orders from 28 September to 22
 | On-time delivery | 80.31% | 66.58% |
 | Contribution per order | −₹21.52 | +₹97.17 |
 
-## Why start in Bengaluru?
+At the observed mix of orders and fees, stores averaged **32.7 orders per night** and needed **47.2** to break even. The extra orders from free delivery did not cover the forgone fees. The estimated decline in contribution per assigned customer was ₹10.80 to ₹14.16 at 95% confidence.
+
+## Proposed solution
+
+**Keep the fee and run a four-week Bengaluru pilot.**
 
 Bengaluru lost ₹1.77 per night order, the smallest loss among the four cities. In the dashboard, open **Forecast → City stress test**. With the ₹25 fee, 5% fewer orders and ₹3 extra rider cost per delivery, Bengaluru alone stays positive at a projected ₹3,256 over four weeks.
 
-The scenario holds staffing constant. Before expanding, compare pilot areas with similar areas that keep their existing shifts. Check whether staffing savings outweigh lost orders and whether on-time delivery holds steady.
+The scenario holds staffing constant. It cannot tell us how much demand would disappear if a store closed overnight. The pilot would measure that directly.
 
-## How the analysis works
+| Timing | Action |
+|---|---|
+| Week 1 | Match similar service areas and record paid orders, rider costs and on-time rates. |
+| Weeks 2–3 | Reduce overlapping shifts in pilot areas only. Track lost orders, staffing savings and delivery times against comparison areas. |
+| Week 4 | Expand only if contribution after staffing is positive and on-time delivery meets the local baseline. Restore coverage if service deteriorates. |
+
+<details>
+<summary>View the data flow</summary>
+
 
 ```mermaid
 flowchart TD
@@ -39,6 +65,8 @@ flowchart TD
     G --> J
     I --> J
 ```
+
+</details>
 
 ## Run locally
 
