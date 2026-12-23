@@ -10,8 +10,6 @@ Keep the ₹25 fee and test fewer overlapping store shifts in Bengaluru. Free de
 
 ![Night delivery lost ₹21.52 per order. Bengaluru had the smallest loss at ₹1.77.](assets/night-economics.png)
 
-**Read the chart from left to right.** Shorter city bars mean smaller losses. The right panel compares actual orders with the volume needed to pay for a shift. Open the [live Streamlit dashboard](https://zippto-night-owl-analytics-bv7zgz5q97juzeitnkftmb.streamlit.app/) to change the filters without installing software.
-
 ## Business problem
 
 Zippto launched delivery from midnight to 4 a.m. IST in Bengaluru, Mumbai, Hyderabad and Gurugram. Each open store cost ₹2,300 per night regardless of demand. Management needed to decide whether to keep overnight coverage, where to adjust staffing and whether extra orders could pay for free delivery.
@@ -33,11 +31,8 @@ flowchart TD
  E --> K
 ```
 
-The three branches answer different questions. **Store shifts** determine whether delivery volume covers staffing. **Assigned customers** measure the effect of the fee waiver, including people who placed no orders. **Delivered orders** let us compare basket size, speed and contribution across periods.
-
 <details>
 <summary>Five analysis steps and validation checks</summary>
-
 
 1. **Clean the transactions.** Remove 3,702 duplicate rows by order ID, exclude tests and cancellations, match refunds to sales and convert UTC timestamps to IST. This leaves 316,981 deliveries across 16 weeks.
 2. **Compare day and night.** Use the eight weeks after launch to compare basket size, on-time delivery, refunds and repeat purchases by city and hour.
@@ -49,7 +44,7 @@ The three branches answer different questions. **Store shifts** determine whethe
 
 ## What the data showed
 
-Across four cities, Zippto delivered 29,343 night orders from 28 September to 22 November 2026. Each contributed ₹48.71 before overnight staffing. Staffing cost ₹70.23 per order, leaving a **₹6.32 lakh loss** over eight weeks.
+From 28 September to 22 November 2026, night deliveries arrived on time more often but generated a **₹6.32 lakh contribution loss** after staffing.
 
 | Launch metric | Night | Day |
 |---|---:|---:|
@@ -58,19 +53,15 @@ Across four cities, Zippto delivered 29,343 night orders from 28 September to 22
 | On-time delivery | 80.31% | 66.58% |
 | Contribution per order | −₹21.52 | +₹97.17 |
 
-At the observed mix of orders and fees, stores averaged **32.7 orders per night** and needed **47.2** to break even. The extra orders from free delivery did not cover the forgone fees. The estimated decline in contribution per assigned customer was ₹10.80 to ₹14.16 at 95% confidence.
-
 ## Did free delivery change customer behaviour?
 
 ![Weekly free-delivery effect with 95% intervals, falling from 29 extra orders per 1,000 customers to approximately zero](assets/fee-experiment.svg)
 
-**How to read the chart.** Each dot compares the free and paid groups for one week. The vertical bars show 95% confidence intervals. The waiver generated about 29 extra orders per 1,000 assigned customers in week one. By week eight, the estimated difference was close to zero.
+The waiver generated about 29 extra orders per 1,000 assigned customers in week one. By week eight, the difference was close to zero. Vertical bars show weekly 95% confidence intervals.
 
-The top row summarizes all eight weeks. Repeat rate counts night buyers with at least two orders. The last two figures compare free delivery with paid delivery per assigned customer, before shared staffing costs.
+Across all eight weeks, the 95% confidence interval for the decline in contribution before staffing was ₹10.80 to ₹14.16 per assigned customer. Repeat rate uses only customers who ordered at night.
 
 ## Recommended four-week pilot for Zippto’s operations team
-
-**Keep the fee and run a four-week Bengaluru pilot.**
 
 Bengaluru lost ₹1.77 per night order, the smallest loss among the four cities. In the dashboard, open **Forecast → City stress test**. With the ₹25 fee, 5% fewer orders and ₹3 extra rider cost per delivery, Bengaluru alone stays positive at a projected ₹3,256 over four weeks.
 
@@ -88,7 +79,7 @@ The scenario holds staffing constant. It cannot tell us how much demand would di
 |---|---|
 | Where are losses concentrated? | **Overview** → select Night and drill into a city by hour. |
 | How would lower rider costs affect the result? | **Unit economics** → adjust the rider cost slider. |
-| Did the waiver attract new buyers? | **Fee experiment** → compare conversion and the weekly intervals. |
+| Did the waiver increase conversion? | **Fee experiment** → compare conversion and the weekly intervals. |
 | Do night buyers also shop more during the day? | **Customers** → compare daytime order frequency. |
 | Which cities could withstand higher costs? | **Forecast** → change demand and rider costs. |
 | Which city loses the most per night order? | **Ask the data** → enter this question. |
