@@ -55,3 +55,14 @@ a.slider[1].set_value(0).run()
 check()
 assert any('Bengaluru, Mumbai' in item.value for item in a.markdown)
 print('City stress test passed')
+
+a.toggle[0].set_value(True).run()
+check()
+assert a.metric[0].value == '29,343'
+for stop in [1,2,3]:
+    next(w for w in a.selectbox if w.label == 'Tour stop').select_index(stop).run()
+    check()
+a.toggle[0].set_value(False).run()
+check()
+assert len(a.radio[0].options)==6
+print('Tour passed')

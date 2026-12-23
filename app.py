@@ -41,14 +41,29 @@ weekly=night.groupby('wk').size().to_numpy()
 baseline=weekly[-4:].mean()
 st.sidebar.title('☾  Night Owl')
 st.sidebar.caption('28 Sep – 22 Nov 2026 · IST')
-page=st.sidebar.radio('Workspace',['Overview','Unit economics','Fee experiment','Customers','Forecast','Ask the data'])
+tour = st.sidebar.toggle('60-second tour', value=False)
+if tour:
+ steps = [
+  ('Overview', 'Where is the loss?', 'Compare night and day contribution. Each night order lost ₹21.52 after staffing.'),
+  ('Unit economics', 'Can lower rider costs close the gap?', 'In the break-even simulator, set rider cost change to −10%. With the other controls at zero, each night order still loses ₹15.72.'),
+  ('Fee experiment', 'Did free delivery pay off?', 'Compare the first and last weeks. The extra orders faded, while the waiver cost ₹12.48 per assigned customer across the trial.'),
+  ('Forecast', 'Which city holds up?', 'Scroll to City stress test. At −5% demand and ₹3 extra rider cost, only Bengaluru stays positive with the fee. Reset both sliders to zero to see Mumbai turn positive too.')
+ ]
+ labels = [f'{i+1} / 4 · {item[0]}' for i,item in enumerate(steps)]
+ step = labels.index(st.sidebar.selectbox('Tour stop',labels))
+ page,question,hint=steps[step]
+ st.sidebar.progress((step+1)/len(steps))
+ st.sidebar.caption('Turn off the tour to explore all six pages and filters.')
+ st.info(f'**{question}**  {hint}')
+else:
+ page=st.sidebar.radio('Workspace',['Overview','Unit economics','Fee experiment','Customers','Forecast','Ask the data'])
 st.sidebar.download_button('Download CFO report',Path('reports/report.pdf').read_bytes(),'NightOwl.pdf')
 st.sidebar.download_button('12 answers + SQL',Path('reports/answers.csv').read_bytes(),'answers.csv')
 if page in ['Overview','Unit economics','Customers']:
  x=data
- st.sidebar.subheader('Order filters')
+ st.sidebar.subheader('Night orders · all cities' if tour else 'Order filters')
  for key,label in [('city','City'),('band','Period'),('wk','Launch week'),('arm','Assignment'),('hr','Hour IST')]:
-  pick=st.sidebar.multiselect(label,sorted(data[key].unique()),placeholder='All')
+  pick=(['Night'] if key=='band' else []) if tour else st.sidebar.multiselect(label,sorted(data[key].unique()),placeholder='All')
   if pick:x=x[x[key].isin(pick)]
  if x.empty:
   st.warning('No matching orders. Check period and hour filters.');st.stop()

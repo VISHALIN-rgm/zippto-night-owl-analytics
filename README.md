@@ -1,12 +1,16 @@
-# Zippto Night Owl
-
-**Can midnight delivery cover its costs, and would waiving the ₹25 fee help?**
-
-## Summary
-
-Keep the ₹25 fee and test fewer overlapping store shifts in Bengaluru. Free delivery increased night orders per assigned customer by **14.85%**, but reduced contribution before staffing by **₹12.48 per customer**.
+# Zippto Night Owl · Can midnight delivery pay for itself?
 
 [Explore the dashboard](https://zippto-night-owl-analytics-bv7zgz5q97juzeitnkftmb.streamlit.app/) · [Read the CFO report](reports/report.pdf) · [Follow the analysis](notebooks/Night_Owl_Analysis.ipynb) · [View all 12 SQL answers](reports/answers.csv)
+
+**Keep the ₹25 fee. Test fewer overnight shifts in Bengaluru.** Across four cities, night delivery lost ₹6.32 lakh in eight weeks. Waiving the fee increased orders per assigned customer by 14.85%, but reduced contribution before staffing by ₹12.48 per customer.
+
+| Decision | Evidence | Next step |
+|---|---|---|
+| Pricing | The initial increase in orders faded by week eight. | Retain the fee during the pilot. |
+| Staffing | Stores averaged 32.7 orders per night and needed 47.2 to break even. | Test fewer overlapping shifts in matched areas. |
+| Expansion | Bengaluru lost just ₹1.77 per night order. | Expand only if contribution turns positive and on-time service holds. |
+
+**Try the 60-second tour** in the dashboard sidebar. Follow the loss from a single delivery to the fee experiment, then test which cities can absorb higher rider costs.
 
 ![Night delivery lost ₹21.52 per order. Bengaluru had the smallest loss at ₹1.77.](assets/night-economics.png)
 
