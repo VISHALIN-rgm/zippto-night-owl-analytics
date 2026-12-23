@@ -1,3 +1,5 @@
+import sys
+if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
 from streamlit.testing.v1 import AppTest
 a=AppTest.from_file("app.py",default_timeout=120).run()
 def check():
@@ -36,3 +38,4 @@ for prompt,expected in [
  result=answer(prompt,data,experiment)
  assert expected in result,(prompt,result)
  print(result)
+

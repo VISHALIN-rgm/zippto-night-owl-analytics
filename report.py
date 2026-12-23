@@ -4,7 +4,7 @@ def page(title,tag):
  global y
  pages.append([])
  y=786
- line('ZIP P TO    /    NIGHT OWL                                      '+tag+'    /    0'+str(len(pages)),10,'B',True,34)
+ line('ZIPPTO    /    NIGHT OWL                                      '+tag+'    /    0'+str(len(pages)),10,'B',True,34)
  line(title,23,'B',False,46)
 def line(t,size=11,font='R',green=False,step=17):
  global y
@@ -26,10 +26,12 @@ head('1    Store coverage costs more than orders earn')
 para('Each night order generates INR 48.71 before store costs. The network handles 32.7 orders per store-night and needs 47.2 at the current mix to break even. Across 896 shifts, INR 2.06 million of fixed expense turns positive variable contribution into a loss of INR 21.52 per order. Day orders earn INR 97.17.')
 head('2    Two cities account for 84% of the loss')
 para('Hyderabad loses INR 52.14 per order and Gurugram loses INR 50.65. Bengaluru is within INR 1.77 of break-even. Start there and require positive fully loaded contribution before adding coverage.')
-head('3    Free delivery buys a temporary increase in frequency')
+head('3    The initial increase in orders faded')
 para('Waiving INR 25 raises orders per assigned user by 14.85% but costs INR 12.48 per user even before shared store costs. By week eight the measured order lift is essentially zero. Conversion and basket size show no clear improvement.')
 head('What could change the decision')
 para('Closing stores may lengthen routes and erode the 80.31% night on-time rate. Compare matched catchments, track lost orders, rider cost and daytime contribution, and keep service at or above the current baseline. Eight weeks cannot establish lifetime value. Do not assume the high repeat rate pays for the waiver.')
+head('Four-week decision')
+para('At unchanged coverage, the paid scenario still loses INR 172,811 over four weeks. Test whether fewer shifts can close that gap. See page 7 for the assumptions and pilot plan.')
 line('Finance review    /    28 September - 22 November 2026    /    INR',10,'B',True)
 page('From 340,249 rows to 316,981 sales','DATA QUALITY')
 head('Normalize first, then classify the local hour')
@@ -72,7 +74,7 @@ Hyderabad              5,061         -52.14       -263,896""")
 line('')
 head('Demand outlook and daytime overlap')
 para('Night buyers averaged 3.439 daytime orders versus 3.437 among other assigned users. This comparison is observational and cannot establish incremental demand.')
-para('Weeks 5-8 recorded 3,538, 3,637, 3,567 and 3,538 orders. A flat four-week moving average projects 3,570 per week for 23 Nov - 20 Dec, or 14,280 total. This short baseline assumes unchanged fees and coverage. Reforecast after any intervention.')
+para('Weeks 5-8 recorded 3,538, 3,637, 3,567 and 3,538 orders. A flat four-week moving average projects 3,570 per week for 23 Nov - 20 Dec, or 14,280 total. This short baseline assumes the trial fee mix and coverage. Reforecast after any intervention.')
 page('More orders, lower contribution','EXPERIMENT')
 head('Randomization and exposure')
 para('Control has 20,902 users and free delivery has 21,098. Against a 50/50 split the two-sided allocation test gives p = 0.34. Pre-launch orders are balanced. City shares differ by less than one percentage point each. Observed night fees are uniformly INR 25 in control and zero in treatment.')
@@ -91,7 +93,27 @@ for i,s in enumerate(queries):
  for row in textwrap.wrap('   /   '.join(' '.join(f'{v:,.6f}' if i==11 else f'{v:,.2f}' if isinstance(v,float) else str(v) for v in r) for r in q(s)),75):line(row,11,'B')
  for row in textwrap.wrap(s,78,break_on_hyphens=False):mono(row)
  line('',step=15)
-objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count 6 /Kids ['+' '.join(f'{6+i*2} 0 R' for i in range(6))+'] >>']
+page('What would make nights pay?','PILOT PLAN')
+head('Orders per store-night   /   network average')
+for label,value,color in [('Observed',29343/896,'0.17 0.35 0.58'),('Break-even',47.22,'0 .42 .39')]:
+ pages[-1].append(f'{color} rg 155 {y-3} {value*7} 15 re f')
+ line(label,11,'B',step=0)
+ pages[-1].append(f'BT 0.06 .12 .22 rg /B 11 Tf {164+value*7} {y} Td ({value:.1f}) Tj ET')
+ y-=26
+para('At the observed mix, each shift needs about 14.5 more orders (+44.18%). This assumes the same variable contribution per order and no extra staffing. A paid pilot will have a different mix. Recalculate its threshold using actual paid orders.')
+head('Four weeks under one fee policy   /   23 Nov - 20 Dec')
+mono('Policy        Trial orders, W5-8    Projected orders    Contribution INR\nINR 25                     6,850              13,764            -172,811\nFree                       7,430              14,791            -478,507')
+line('')
+para('Scale each arm by 42,000 divided by its assigned users, including non-buyers. Scale variable contribution the same way, then subtract INR 1,030,400 for 448 shifts. Both scenarios lose money. The paid policy alone does not solve excess capacity.')
+para('These scenarios assume stable demand, costs and capacity. The waiver effect faded, so recent averages may overstate future free orders. A full rollout could change congestion.')
+head('How much confidence to place in demand estimates')
+para('Four rolling tests gave the previous week a mean absolute error of 55 orders (1.54% WAPE), versus 89.1 (2.50%) for the four-week mean. Both use the trial mix. Four tests are too few to establish a reliable winner.')
+head('Bengaluru pilot   /   four-week review')
+para('Week 1    Match similar areas and record paid demand, on-time delivery and rider costs.')
+para('Week 2    Reduce overlapping shifts in pilot areas. Keep comparison areas unchanged.')
+para('Week 3    Track lost orders, route length, daytime sales and actual staffing savings.')
+para('Week 4    Expand only if contribution after store costs is positive and on-time delivery holds at or above the local baseline. Restore coverage if service deteriorates.')
+objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count 7 /Kids ['+' '.join(f'{6+i*2} 0 R' for i in range(7))+'] >>']
 for font in ['Helvetica','Helvetica-Bold','Courier']:objs.append(f'<< /Type /Font /Subtype /Type1 /BaseFont /{font} >>')
 for i,p in enumerate(pages):
  stream='\n'.join(p)+'\n'
@@ -102,3 +124,4 @@ for j,obj in enumerate(objs,1):
 start=len(pdf)
 pdf+=f'xref\n0 {len(objs)+1}\n0000000000 65535 f \n'+''.join(f'{v:010} 00000 n \n' for v in offsets)+f'trailer\n<< /Size {len(objs)+1} /Root 1 0 R >>\nstartxref\n{start}\n%%EOF'
 Path('report.pdf').write_bytes(pdf.encode('ascii'))
+

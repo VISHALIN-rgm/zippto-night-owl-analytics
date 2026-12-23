@@ -1,36 +1,100 @@
 # Zippto Night Owl
 
-**Should Zippto keep midnight delivery and waive the delivery fee?**
+**Should Zippto keep midnight delivery and waive the ₹25 fee?**
 
-[Open the live dashboard](https://zippto-night-owl-analytics-bv7zgz5q97juzeitnkftmb.streamlit.app/) · [Read the CFO memo and report](report.pdf) · [Review all 12 answers and SQL](answers.csv)
+Keep the fee and test a smaller overnight network in Bengaluru. Across four cities, night deliveries generated **₹14.29 lakh before overnight staffing**. Staffing cost ₹20.61 lakh, leaving a **₹6.32 lakh contribution loss**. Free delivery increased orders but reduced contribution per assigned customer.
 
-[![Python](https://img.shields.io/badge/Python-3.13-24527a)](build.py) [![SQL](https://img.shields.io/badge/SQL-SQLite-007963)](answers.csv) [![Jupyter](https://img.shields.io/badge/Jupyter-View_executed_notebook-bd4331)](notebooks/Night_Owl_Analysis.ipynb)
+[Explore the dashboard](https://zippto-night-owl-analytics-bv7zgz5q97juzeitnkftmb.streamlit.app/) · [Follow the notebook](notebooks/Night_Owl_Analysis.ipynb) · [Read the CFO memo](report.pdf) · [Review 12 answers and SQL](answers.csv)
 
-[![Day and night dashboard summary](assets/overview.png)](https://zippto-night-owl-analytics-bv7zgz5q97juzeitnkftmb.streamlit.app/)
+## What the analysis covers
 
-## Recommendation
+Zippto tested overnight delivery in Bengaluru, Mumbai, Gurugram and Hyderabad. The source contains 16 weeks of transactions. The operating comparison covers the eight weeks from **28 September to 22 November 2026**. Night starts at midnight and ends just before 04:00 IST.
 
-Keep the ₹25 delivery fee and test a smaller overnight network. Start in Bengaluru, where each night order lost ₹1.77. Measure customer wait times and lost demand before reducing coverage elsewhere.
+| Launch metric | Night | Day |
+|---|---:|---:|
+| Delivered orders | 29,343 | 144,383 |
+| Average order value | ₹475.08 | ₹575.30 |
+| On-time delivery | 80.31% | 66.58% |
+| Refunded share of GMV | 2.72% | 1.81% |
+| Contribution per order | −₹21.52 | +₹97.17 |
 
-From 28 September through 22 November 2026, the night service lost **₹6,31,513 in contribution** across 29,343 deliveries. Each order earned ₹48.71 before overnight store costs. At the observed volume, those costs added ₹70.23 per order.
+Night orders arrived on time more often, but smaller baskets and overnight staffing reduced contribution. At the observed mix, each store needs **47.2 orders per night** to cover costs. The network averaged **32.7**. A 44.18% increase would close that gap only if unit economics and staffing stayed constant.
 
-![Night loss per order by city](assets/cities.png)
+## How the data flows
 
-**Hyderabad** lost the most per night order (₹52.14). **Gurugram** had the largest total night loss (₹2,65,380).
+```mermaid
+flowchart TD
+    A[340,249 raw order rows] --> B[Keep one row per order ID]
+    B --> C[Exclude tests and cancellations]
+    C --> D[Link refunds and convert UTC to IST]
+    S[Store directory] --> D
+    D --> E[316,981 deliveries across 16 weeks]
+    E --> F[173,726 deliveries since launch]
+    K[Hourly rider rates and cost sheet] --> G[Contribution per order]
+    H[16 stores x 56 nights] --> G
+    F --> G
+    F --> I[29,343 night deliveries]
+    I --> J[Join orders to all assigned users]
+    U[42,000 experiment assignments] --> J
+    J --> L[Fee impact and uncertainty]
+    I --> M[Weekly demand and backtests]
+    G --> N[Dashboard and CFO decision]
+    L --> N
+    M --> N
+```
 
-## Did free delivery work?
+## What changed when delivery was free?
 
-Across all 42,000 assigned customers, including those with no orders, the waiver increased night orders per user from 0.650 to 0.747 **(+14.85%)**. Variable contribution fell by **₹12.48 per user**. The 95% interval for the change was −₹14.16 to −₹10.80. The order lift faded by week eight. Conversion and basket size showed no clear change.
+| Outcome | ₹25 fee | Free | Difference and 95% interval |
+|---|---:|---:|---|
+| Assigned customers | 20,902 | 21,098 | All assigned users included |
+| Night orders per user | 0.650 | 0.747 | +0.097 [0.067, 0.126] |
+| Conversion | 21.18% | 21.53% | +0.35 percentage points [−0.43, 1.14] |
+| Variable contribution per user | ₹40.30 | ₹27.82 | −₹12.48 [−14.16, −10.80] |
 
-![Weekly experiment effects and confidence intervals](assets/experiment.png)
+Orders per user rose **14.85%** across eight weeks. The estimated lift was near zero by week eight. The fee comparison excludes shared store costs because reallocating the same staffing expense across more orders can distort the difference between groups.
 
-[Experiment estimates and intervals](experiment.csv) · [City and hourly economics](economics.csv) · [Daytime order comparison](cohorts.csv)
+## What to do next
+
+```mermaid
+flowchart LR
+    A[Week 1 • Match Bengaluru areas] --> B[Week 2 • Reduce overlapping shifts]
+    B --> C[Week 3 • Track lost demand and rider cost]
+    C --> D{Week 4 • Positive contribution and on-time target met?}
+    D -->|Yes| E[Expand in comparable areas]
+    D -->|No| F[Review staffing and restore coverage where needed]
+```
+
+Bengaluru was closest to break-even at a ₹1.77 loss per night order. Hyderabad had the largest loss per order at ₹52.14, while Gurugram had the largest total loss at ₹2,65,380. Track the local on-time baseline and confirm that staffing costs can actually be avoided before reducing coverage.
+
+## Repository guide
+
+| File | What to look for |
+|---|---|
+| [Notebook](notebooks/Night_Owl_Analysis.ipynb) | Executable cleaning steps, SQL, financial reconciliation, experiments and scenario analysis |
+| [CFO report](report.pdf) | Seven pages covering the decision, data quality, economics, experiment, SQL and pilot |
+| [Answer table](answers.csv) | Question, formatted result, SQLite query and raw result for verification |
+| [Data build](build.py) and [report generator](report.py) | Source transformations, cost allocation and PDF generation |
+| [Dashboard](app.py) and [question matching](questions.py) | Six interactive views, filters, downloads and supported plain-language queries |
+| [Order extract](dashboard.csv.gz) and [economics](economics.csv) | Launch orders with numeric buyer IDs and city-hour summaries |
+| [Experiment](experiment.csv) and [cohorts](cohorts.csv) | Assigned-user comparisons, weekly intervals and daytime demand |
+| [Planning](planning.py) | Rolling forecast errors and paid versus free scenarios |
+| [Independent checks](verify.py) and [app tests](test_dashboard.py) | Pandas reconciliation, interactive filters, simulator and question responses |
 
 ## Four-week outlook
 
-The two baselines project **14,152 to 14,280 night orders** with unchanged coverage and fees. The previous-week baseline had a lower mean absolute error, 55 versus 89 orders, across just four one-week tests.
+The two baselines project **14,152 to 14,280 night orders** with unchanged coverage and the experimental fee mix. The previous-week baseline had a lower mean absolute error, 55 versus 89 orders, across just four one-week tests.
 
-![Eight observed weeks and four projected weeks](assets/forecast.png)
+### One price for all 42,000 users
+
+| Four-week scenario | Night orders | Contribution after store costs |
+|---|---:|---:|
+| ₹25 fee | 13,764 | −₹172,811 |
+| Free delivery | 14,791 | −₹478,507 |
+
+Run `python planning.py` to reproduce these estimates. Each scenario scales weeks 5–8 by the ratio of all users to assigned users in that arm. Both include ₹1,030,400 for 448 shifts. The waiver effect faded, and congestion could change at full rollout. Use these as planning assumptions.
+
+At the trial mix, volume must rise **44.18%** to cover store costs at unchanged unit economics. See page 7 of the report for the four-week Bengaluru pilot and expansion criteria.
 
 ## Explore the dashboard
 
@@ -43,19 +107,11 @@ The two baselines project **14,152 to 14,280 night orders** with unchanged cover
 
 ## How the numbers were built
 
-[Read the executed notebook](notebooks/Night_Owl_Analysis.ipynb) for the calculations, SQL, figures and backtests. To rerun it, install JupyterLab alongside the project requirements and open the notebook from the repository.
+[Read the executed notebook](notebooks/Night_Owl_Analysis.ipynb) for the calculations, SQL, figures and backtests. To rerun it, run the following commands from the project root after installing the requirements. Select **Run All**. For the raw SQL path, put the original files in `data/` or set `NIGHT_OWL_DATA` to their directory. Without them, the notebook uses the launch extract and labels saved results.
 
-```mermaid
-flowchart LR
-  A[Original CSV and cost files] --> B[SQLite cleaning and IST conversion]
-  B --> C[Delivered orders and shift costs]
-  B --> D[All assigned customers]
-  C --> E[Unit economics]
-  D --> F[Experiment estimates]
-  E --> G[Dashboard and report]
-  F --> G
-  E --> H[Jupyter notebook]
-  F --> H
+```sh
+python -m pip install jupyterlab
+python -m jupyterlab notebooks/Night_Owl_Analysis.ipynb
 ```
 
 The source is the Zippto Night Owl v1.1 dataset. The full 16 weeks contain 316,981 delivered orders after cleaning. The dashboard covers the eight weeks since launch. Night means midnight up to 04:00 IST, excluding 04:00.

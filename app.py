@@ -53,9 +53,14 @@ if page in ['Overview','Unit economics','Customers']:
  if x.empty:
   st.warning('No matching orders. Check period and hour filters.');st.stop()
 else:st.sidebar.caption('Full launch cohort · independent of order filters')
+if page in ['Overview','Unit economics','Customers']:
+ st.sidebar.download_button('Filtered city and hour report',group(x,['city','hr']).to_csv(index=False),'filtered.csv')
 if page=='Overview':
  hero('NETWORK DECISION','Night delivery lost ₹6.32 lakh in eight weeks','All cities · ₹21.52 lost per night order versus ₹97.17 earned by day. Keep the fee and test narrower coverage.')
  st.caption('Filtered results below · Night covers 00:00–03:59 IST · Contribution includes allocated store costs.')
+ st.info('Eight-week decision · Keep the ₹25 fee. Test fewer overlapping shifts in Bengaluru. Expand only after positive contribution and stable on-time delivery.')
+ with st.expander('How to read the metrics'):
+  st.write('GMV is gross order value before refunds. AOV is GMV divided by deliveries. CM is contribution after rider, packaging and allocated overnight store costs. On time means delivered within promised minutes. Repeat is the share of selected buyers with two or more selected orders.')
  metrics=list(summary(x).items())
  for start in (0,3):
   cards({k:f'{v:,.2f}' if k!='Orders' else f'{v:,}' for k,v in metrics[start:start+3]})
@@ -69,6 +74,11 @@ if page=='Overview':
  with b:
   st.subheader('Total contribution by city')
   signed(x.groupby('city').cm.sum().reset_index(name='Contribution ₹'),'city','Contribution ₹')
+ st.subheader('Contribution per order by city and hour')
+ h=x.groupby(['city','hr']).cm.agg(['mean','size']).reset_index()
+ base=alt.Chart(h).encode(x=alt.X('hr:O',title='Order hour (IST)'),y=alt.Y('city:N',title=None),tooltip=['city','hr',alt.Tooltip('mean:Q',format='.2f',title='INR / order'),alt.Tooltip('size:Q',title='Orders')])
+ show(base.mark_rect().encode(color=alt.Color('mean:Q',title='INR / order',scale=alt.Scale(scheme='redblue',domainMid=0))),170)
+ st.caption('Red indicates losses and blue indicates positive contribution. Blank cells have no deliveries.')
  st.subheader('City details')
  table(group(x,['city','band']).round(2))
  city=st.selectbox('Drill into hourly performance',sorted(x.city.unique()))
@@ -91,6 +101,12 @@ elif page=='Unit economics':
   st.subheader('Margin by local hour')
   heat=x.groupby(['hr','city']).cm.mean().reset_index()
   show(alt.Chart(heat).mark_rect(cornerRadius=2).encode(x='hr:O',y='city:N',color=alt.Color('cm:Q',scale=alt.Scale(domainMid=0,range=[red,'#efeee5',teal]),title='₹ / order'),tooltip=['city','hr',alt.Tooltip('cm',format='.2f')]))
+ st.subheader('Network break-even at the trial fee mix')
+ v=(night.cm+night.fixed).mean()
+ observed=len(night)/896
+ needed=2300/v
+ st.bar_chart(pd.DataFrame({'Orders per store-night':[observed,needed]},index=['Current','Required']),horizontal=True,height=165)
+ st.caption(f'All nights, independent of filters · {observed:.1f} observed vs {needed:.1f} needed. Volume must rise {(needed/observed-1):.2%} if variable contribution and shift costs stay fixed.')
  st.subheader('Break-even simulator')
  st.caption('Hold mix and allocated store spend constant. Changes apply to each selected order. Volume is a user assumption, not an estimated response to price.')
  a,b,c=st.columns(3)
@@ -104,6 +120,7 @@ elif page=='Unit economics':
 elif page=='Fee experiment':
  hero('RANDOMIZED TEST','The waiver lifted orders by 14.85%','Free delivery reduced variable contribution by ₹12.48 per assigned user. The frequency advantage faded by week eight.')
  cards({'Control users':'20,902','Free delivery':'21,098','Conversion change':'+0.35 pp','Allocated CM/user':'−₹19.17'})
+ st.table(pd.DataFrame({'Outcome':['Orders per user','Variable contribution per user','Conversion','Basket value','Week 8 orders per user'],'Free minus paid':['+0.0966 (+14.85%)','−₹12.48','+0.35 pp','+₹0.99','≈ 0'],'95% interval':['0.067 to 0.126','−₹14.16 to −₹10.80','−0.43 to 1.14 pp','−₹4.21 to ₹6.19','−0.006 to 0.006'],'Interpretation':['Higher frequency','Lower contribution','Inconclusive','Inconclusive','No clear remaining lift']}))
  st.subheader('Extra night orders per assigned user')
  w=exp.iloc[6:14].copy()
  base=alt.Chart(w).encode(x=alt.X('Metric:O',title=None,axis=alt.Axis(labelAngle=0)))
@@ -127,7 +144,7 @@ elif page=='Customers':
  table(c.rename(columns={'night':'Full cohort','assigned':'Users','daytime':'Day orders per user'}).round(4))
  st.caption('Full 42,000-user cohort, independent of filters. The observed difference is under 0.002 orders per user. Self-selection prevents a causal interpretation.')
 elif page=='Forecast':
- hero('DEMAND PLANNING','14,280 night orders over four weeks','23 Nov – 20 Dec 2026 · Flat recent demand with unchanged pricing and coverage.')
+ hero('DEMAND PLANNING','14,280 night orders over four weeks','23 Nov – 20 Dec 2026 · Flat recent demand with the trial fee mix and unchanged coverage.')
  errors=weekly[4:]-np.array([weekly[i-4:i].mean() for i in range(4,8)])
  half=3.18245*weekly[-4:].std(ddof=1)*math.sqrt(1.25)
  cards({'Weekly baseline':f'{baseline:,.0f}','Approx. 95% weekly range':f'{baseline-half:,.0f} – {baseline+half:,.0f}','Backtest MAE':f'{abs(errors).mean():.1f}','Last-week MAE':f'{abs(np.diff(weekly)[3:]).mean():.1f}'})
@@ -138,6 +155,16 @@ elif page=='Forecast':
  st.write('Solid line shows observed demand. Dashed line connects week eight to the next four forecasts. The four-week mean smooths spikes. Compare with carrying forward the previous week.')
  table(pd.DataFrame({'Week':range(5,9),'Observed':weekly[4:],'Prior four mean':weekly[4:]-errors,'Previous week':weekly[3:7]}))
  st.caption('Four rolling one-step tests only. The weekly Student t interval assumes independent normal demand around a constant mean over the last four weeks. Trend or policy changes can invalidate it. It is not a four-week total interval.')
+ from planning import plan
+ history,scores,cases=plan(data)
+ st.subheader('Actual orders and one-week predictions')
+ st.line_chart(history,y_label='Night orders',x_label='Launch week')
+ st.table(scores.round(2))
+ st.caption('MAE averages absolute errors. WAPE divides total absolute error by total observed orders. Both use weeks 5–8.')
+ st.subheader('What if everyone paid the same fee?')
+ st.dataframe(cases,hide_index=True)
+ st.caption('Scale weeks 5–8 orders and variable contribution in each arm to 42,000 assigned users, then deduct ₹1,030,400 for 448 shifts. Assumes unchanged capacity and behaviour. The fading lift could make free demand lower.')
+ st.download_button('Download policy scenarios',cases.to_csv(index=False),'policy.csv')
 else:
  from questions import answer
  hero('ASK THE DATA','Explore the launch in plain English','Local question matching with live calculations. Defaults to night orders across all cities. No external AI service.')

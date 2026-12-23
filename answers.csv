@@ -1,13 +1,13 @@
-Q,Answer,SQLite
-1,"[(316981,)]",select count(*) from clean
-2,"[('Bengaluru', 32123771.74), ('Mumbai', 29164027.49), ('Gurugram', 17017372.66), ('Hyderabad', 16815852.52)]","select city, round(sum(g-refund),2) from f group by city order by 2 desc"
-3,"[(16.890390615106547,)]",select 100.0*avg(hr<4) from f
-4,"[('Day', 575.3007707278558), ('Night', 475.07597246361996)]","select band,avg(g) from f group by band"
-5,"[('Day', 66.58401612378188), ('Night', 80.31216985311659)]","select band,100*avg(timely) from f group by band"
-6,"[('Day', 97.17427785265578), ('Night', -21.521774515216574)]","select band,(sum(cm)-case when band='Night' then (select 2300*count(*) from slots where n=0) else 0 end)/count(*) from f group by band"
-7,"[('Hyderabad', -52.14308919185932)]","select city,(sum(cm)-2300*(select count(*) from slots s where n=0 and s.city=f.city))/count(*) m from f where hr<4 group by city order by m limit 1"
-8,"[(85.71587867975022,)]",select 100*avg(n>=2) from users where n>0
-9,"[('Day', 1.8103980846462953), ('Night', 2.718752410706824)]","select band,100*sum(refund)/sum(g) from f group by band"
-10,"[(3702,)]",select count(*)-(select count(*) from u) from orders
-11,"[(102224,)]",select count(*) from orders where created_at like '%Z'
-12,"[(0.74670584889563, 0.6501291742416994, 14.854997818945147)]","with a as (select avg(case when arm='free_delivery' then n end) t,avg(case when arm='control' then n end) c from users) select t,c,100*(t/c-1) from a"
+Q,Question,Result,SQLite,Answer
+1,Delivered orders after cleaning (16 weeks),"316,981",select count(*) from clean,"[(316981,)]"
+2,"Net GMV by city, ranked","Bengaluru INR 32,123,771.74 | Mumbai INR 29,164,027.49 | Gurugram INR 17,017,372.66 | Hyderabad INR 16,815,852.52","select city, round(sum(g-refund),2) from f group by city order by 2 desc","[('Bengaluru', 32123771.74), ('Mumbai', 29164027.49), ('Gurugram', 17017372.66), ('Hyderabad', 16815852.52)]"
+3,Night share of deliveries,16.89%,select 100.0*avg(hr<4) from f,"[(16.890390615106547,)]"
+4,Average order value,Day INR 575.30 | Night INR 475.08,"select band,avg(g) from f group by band","[('Day', 575.3007707278558), ('Night', 475.07597246361996)]"
+5,On-time deliveries,Day 66.58% | Night 80.31%,"select band,100*avg(timely) from f group by band","[('Day', 66.58401612378188), ('Night', 80.31216985311659)]"
+6,Contribution per delivery,Day INR 97.17 | Night INR -21.52,"select band,(sum(cm)-case when band='Night' then (select 2300*count(*) from slots where n=0) else 0 end)/count(*) from f group by band","[('Day', 97.17427785265578), ('Night', -21.521774515216574)]"
+7,Lowest night contribution per delivery,Hyderabad INR -52.14,"select city,(sum(cm)-2300*(select count(*) from slots s where n=0 and s.city=f.city))/count(*) m from f where hr<4 group by city order by m limit 1","[('Hyderabad', -52.14308919185932)]"
+8,Repeat rate among night buyers,85.72%,select 100*avg(n>=2) from users where n>0,"[(85.71587867975022,)]"
+9,Refunds as share of GMV,Day 1.81% | Night 2.72%,"select band,100*sum(refund)/sum(g) from f group by band","[('Day', 1.8103980846462953), ('Night', 2.718752410706824)]"
+10,Duplicate rows removed,"3,702",select count(*)-(select count(*) from u) from orders,"[(3702,)]"
+11,Raw UTC timestamps,"102,224",select count(*) from orders where created_at like '%Z',"[(102224,)]"
+12,Night orders per assigned user and lift,Free 0.7467 | Paid 0.6501 | Lift 14.85%,"with a as (select avg(case when arm='free_delivery' then n end) t,avg(case when arm='control' then n end) c from users) select t,c,100*(t/c-1) from a","[(0.74670584889563, 0.6501291742416994, 14.854997818945147)]"

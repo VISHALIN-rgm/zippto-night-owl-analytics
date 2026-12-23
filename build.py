@@ -53,9 +53,21 @@ print(q("select arm,avg(fee),avg(fee=0) from f where hr<4 group by arm"))
 print(q("select arm,city,count(*) from users join customers using(customer_id) group by 1,2"))
 export('economics.csv','select city,band,hr,count(*) orders,sum(g) GMV,sum(d) discount,sum(fee) fees,sum(rev) revenue,sum(rider) rider,7*count(*) packaging,sum(fixed) store,sum(cm) margin,avg(cm) per_order from f group by 1,2,3')
 export('dashboard.csv.gz','select dense_rank() over(order by customer_id) buyer,city,band,hr,wk,arm,g,refund,timely,cm,rev,rider,fixed from f')
+labels=['Delivered orders after cleaning (16 weeks)','Net GMV by city, ranked','Night share of deliveries','Average order value','On-time deliveries','Contribution per delivery','Lowest night contribution per delivery','Repeat rate among night buyers','Refunds as share of GMV','Duplicate rows removed','Raw UTC timestamps','Night orders per assigned user and lift']
+def display(i,rows):
+ if i==11:
+  t,c,lift=rows[0]
+  return f'Free {t:.4f} | Paid {c:.4f} | Lift {lift:.2f}%'
+ def fmt(v):
+  if i in (0,9,10):return f'{v:,}'
+  if i in (2,4,7,8):return f'{v:.2f}%'
+  return f'INR {v:,.2f}'
+ return ' | '.join(' '.join([*r[:-1],fmt(r[-1])]) for r in rows)
 with open('answers.csv','w',newline='') as file:
- w=csv.writer(file);w.writerow(['Q','Answer','SQLite'])
- for i,s in enumerate(queries):w.writerow([i+1,str(q(s)),s])
+ w=csv.writer(file);w.writerow(['Q','Question','Result','SQLite','Answer'])
+ for i,s in enumerate(queries):
+  rows=q(s)
+  w.writerow([i+1,labels[i],display(i,rows),s,str(rows)])
 pre=dict(q("select customer_id,count(*) from clean where dt<'2026-09-28' group by 1"))
 weekly={(k,w):n for k,w,n in q("select customer_id,wk,count(*) from f where hr<4 group by 1,2")}
 def metrics(arm):

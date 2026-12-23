@@ -3,7 +3,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Count 6 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R] >>
+<< /Type /Pages /Count 7 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R] >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
@@ -18,9 +18,9 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 3 0 R /B 4 0 R /M 5 0 R >> >> /Contents 7 0 R >>
 endobj
 7 0 obj
-<< /Length 3005 >>
+<< /Length 3360 >>
 stream
-BT 0 .42 .39 rg /B 10 Tf 48 786 Td (ZIP P TO    /    NIGHT OWL                                      CFO MEMO    /    01) Tj ET
+BT 0 .42 .39 rg /B 10 Tf 48 786 Td (ZIPPTO    /    NIGHT OWL                                      CFO MEMO    /    01) Tj ET
 BT .06 .12 .22 rg /B 23 Tf 48 752 Td (Keep the fee. Narrow the night pilot.) Tj ET
 BT 0 .42 .39 rg /B 14 Tf 48 706 Td (INR 631,513 lost in eight weeks) Tj ET
 BT .06 .12 .22 rg /R 11 Tf 48 682 Td (Pause expansion. Retain a paid pilot in Bengaluru and test fewer overlapping stores in) Tj ET
@@ -38,7 +38,7 @@ BT .06 .12 .22 rg /R 11 Tf 48 501 Td (Hyderabad loses INR 52.14 per order and Gu
 BT .06 .12 .22 rg /R 11 Tf 48 484 Td (INR 1.77 of break-even. Start there and require positive fully loaded contribution) Tj ET
 BT .06 .12 .22 rg /R 11 Tf 48 467 Td (before adding coverage.) Tj ET
 BT .06 .12 .22 rg /R 11 Tf 48 450 Td () Tj ET
-BT 0 .42 .39 rg /B 14 Tf 48 443 Td (3    Free delivery buys a temporary increase in frequency) Tj ET
+BT 0 .42 .39 rg /B 14 Tf 48 443 Td (3    The initial increase in orders faded) Tj ET
 BT .06 .12 .22 rg /R 11 Tf 48 419 Td (Waiving INR 25 raises orders per assigned user by 14.85% but costs INR 12.48 per user) Tj ET
 BT .06 .12 .22 rg /R 11 Tf 48 402 Td (even before shared store costs. By week eight the measured order lift is essentially) Tj ET
 BT .06 .12 .22 rg /R 11 Tf 48 385 Td (zero. Conversion and basket size show no clear improvement.) Tj ET
@@ -49,16 +49,20 @@ BT .06 .12 .22 rg /R 11 Tf 48 320 Td (matched catchments, track lost orders, rid
 BT .06 .12 .22 rg /R 11 Tf 48 303 Td (service at or above the current baseline. Eight weeks cannot establish lifetime value.) Tj ET
 BT .06 .12 .22 rg /R 11 Tf 48 286 Td (Do not assume the high repeat rate pays for the waiver.) Tj ET
 BT .06 .12 .22 rg /R 11 Tf 48 269 Td () Tj ET
-BT 0 .42 .39 rg /B 10 Tf 48 262 Td (Finance review    /    28 September - 22 November 2026    /    INR) Tj ET
+BT 0 .42 .39 rg /B 14 Tf 48 262 Td (Four-week decision) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 238 Td (At unchanged coverage, the paid scenario still loses INR 172,811 over four weeks. Test) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 221 Td (whether fewer shifts can close that gap. See page 7 for the assumptions and pilot plan.) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 204 Td () Tj ET
+BT 0 .42 .39 rg /B 10 Tf 48 197 Td (Finance review    /    28 September - 22 November 2026    /    INR) Tj ET
 endstream
 endobj
 8 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 3 0 R /B 4 0 R /M 5 0 R >> >> /Contents 9 0 R >>
 endobj
 9 0 obj
-<< /Length 3576 >>
+<< /Length 3574 >>
 stream
-BT 0 .42 .39 rg /B 10 Tf 48 786 Td (ZIP P TO    /    NIGHT OWL                                      DATA QUALITY    /    02) Tj ET
+BT 0 .42 .39 rg /B 10 Tf 48 786 Td (ZIPPTO    /    NIGHT OWL                                      DATA QUALITY    /    02) Tj ET
 BT .06 .12 .22 rg /B 23 Tf 48 752 Td (From 340,249 rows to 316,981 sales) Tj ET
 BT 0 .42 .39 rg /B 14 Tf 48 706 Td (Normalize first, then classify the local hour) Tj ET
 BT .06 .12 .22 rg /R 11 Tf 48 682 Td (102,224 raw timestamps end in Z. Add 330 minutes to those only. Leave app timestamps in) Tj ET
@@ -99,9 +103,9 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 3 0 R /B 4 0 R /M 5 0 R >> >> /Contents 11 0 R >>
 endobj
 11 0 obj
-<< /Length 3557 >>
+<< /Length 3558 >>
 stream
-BT 0 .42 .39 rg /B 10 Tf 48 786 Td (ZIP P TO    /    NIGHT OWL                                      ECONOMICS    /    03) Tj ET
+BT 0 .42 .39 rg /B 10 Tf 48 786 Td (ZIPPTO    /    NIGHT OWL                                      ECONOMICS    /    03) Tj ET
 BT .06 .12 .22 rg /B 23 Tf 48 752 Td (Night orders earn less at every stage) Tj ET
 BT 0 .42 .39 rg /B 14 Tf 48 706 Td (Average INR per delivered order) Tj ET
 BT .06 .12 .22 rg /M 10 Tf 48 682 Td (                              Day            Night) Tj ET
@@ -136,7 +140,7 @@ BT .06 .12 .22 rg /R 11 Tf 48 212 Td (comparison is observational and cannot est
 BT .06 .12 .22 rg /R 11 Tf 48 195 Td () Tj ET
 BT .06 .12 .22 rg /R 11 Tf 48 188 Td (Weeks 5-8 recorded 3,538, 3,637, 3,567 and 3,538 orders. A flat four-week moving average) Tj ET
 BT .06 .12 .22 rg /R 11 Tf 48 171 Td (projects 3,570 per week for 23 Nov - 20 Dec, or 14,280 total. This short baseline) Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 154 Td (assumes unchanged fees and coverage. Reforecast after any intervention.) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 154 Td (assumes the trial fee mix and coverage. Reforecast after any intervention.) Tj ET
 BT .06 .12 .22 rg /R 11 Tf 48 137 Td () Tj ET
 endstream
 endobj
@@ -144,9 +148,9 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 3 0 R /B 4 0 R /M 5 0 R >> >> /Contents 13 0 R >>
 endobj
 13 0 obj
-<< /Length 4416 >>
+<< /Length 4414 >>
 stream
-BT 0 .42 .39 rg /B 10 Tf 48 786 Td (ZIP P TO    /    NIGHT OWL                                      EXPERIMENT    /    04) Tj ET
+BT 0 .42 .39 rg /B 10 Tf 48 786 Td (ZIPPTO    /    NIGHT OWL                                      EXPERIMENT    /    04) Tj ET
 BT .06 .12 .22 rg /B 23 Tf 48 752 Td (More orders, lower contribution) Tj ET
 BT 0 .42 .39 rg /B 14 Tf 48 706 Td (Randomization and exposure) Tj ET
 BT .06 .12 .22 rg /R 11 Tf 48 682 Td (Control has 20,902 users and free delivery has 21,098. Against a 50/50 split the two-) Tj ET
@@ -194,9 +198,9 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 3 0 R /B 4 0 R /M 5 0 R >> >> /Contents 15 0 R >>
 endobj
 15 0 obj
-<< /Length 2107 >>
+<< /Length 2105 >>
 stream
-BT 0 .42 .39 rg /B 10 Tf 48 786 Td (ZIP P TO    /    NIGHT OWL                                      SQLITE    /    05) Tj ET
+BT 0 .42 .39 rg /B 10 Tf 48 786 Td (ZIPPTO    /    NIGHT OWL                                      SQLITE    /    05) Tj ET
 BT .06 .12 .22 rg /B 23 Tf 48 752 Td (Business answers   /   01 - 06) Tj ET
 BT 0 .42 .39 rg /B 14 Tf 48 706 Td (01   Delivered orders | 16 weeks) Tj ET
 BT .06 .12 .22 rg /B 11 Tf 48 682 Td (316981) Tj ET
@@ -230,9 +234,9 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 3 0 R /B 4 0 R /M 5 0 R >> >> /Contents 17 0 R >>
 endobj
 17 0 obj
-<< /Length 2151 >>
+<< /Length 2149 >>
 stream
-BT 0 .42 .39 rg /B 10 Tf 48 786 Td (ZIP P TO    /    NIGHT OWL                                      SQLITE    /    06) Tj ET
+BT 0 .42 .39 rg /B 10 Tf 48 786 Td (ZIPPTO    /    NIGHT OWL                                      SQLITE    /    06) Tj ET
 BT .06 .12 .22 rg /B 23 Tf 48 752 Td (Business answers   /   07 - 12) Tj ET
 BT 0 .42 .39 rg /B 14 Tf 48 706 Td (07   Lowest night contribution | INR) Tj ET
 BT .06 .12 .22 rg /B 11 Tf 48 682 Td (Hyderabad -52.14) Tj ET
@@ -262,28 +266,79 @@ BT .06 .12 .22 rg /M 10 Tf 48 266 Td (when arm='control' then n end\) c from use
 BT .06 .12 .22 rg /R 11 Tf 48 249 Td () Tj ET
 endstream
 endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 3 0 R /B 4 0 R /M 5 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 3733 >>
+stream
+BT 0 .42 .39 rg /B 10 Tf 48 786 Td (ZIPPTO    /    NIGHT OWL                                      PILOT PLAN    /    07) Tj ET
+BT .06 .12 .22 rg /B 23 Tf 48 752 Td (What would make nights pay?) Tj ET
+BT 0 .42 .39 rg /B 14 Tf 48 706 Td (Orders per store-night   /   network average) Tj ET
+0.17 0.35 0.58 rg 155 679 229.2421875 15 re f
+BT .06 .12 .22 rg /B 11 Tf 48 682 Td (Observed) Tj ET
+BT 0.06 .12 .22 rg /B 11 Tf 393.2421875 682 Td (32.7) Tj ET
+0 .42 .39 rg 155 653 330.53999999999996 15 re f
+BT .06 .12 .22 rg /B 11 Tf 48 656 Td (Break-even) Tj ET
+BT 0.06 .12 .22 rg /B 11 Tf 494.53999999999996 656 Td (47.2) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 630 Td (At the observed mix, each shift needs about 14.5 more orders \(+44.18%\). This assumes the) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 613 Td (same variable contribution per order and no extra staffing. A paid pilot will have a) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 596 Td (different mix. Recalculate its threshold using actual paid orders.) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 579 Td () Tj ET
+BT 0 .42 .39 rg /B 14 Tf 48 572 Td (Four weeks under one fee policy   /   23 Nov - 20 Dec) Tj ET
+BT .06 .12 .22 rg /M 10 Tf 48 548 Td (Policy        Trial orders, W5-8    Projected orders    Contribution INR) Tj ET
+BT .06 .12 .22 rg /M 10 Tf 48 531 Td (INR 25                     6,850              13,764            -172,811) Tj ET
+BT .06 .12 .22 rg /M 10 Tf 48 514 Td (Free                       7,430              14,791            -478,507) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 497 Td () Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 480 Td (Scale each arm by 42,000 divided by its assigned users, including non-buyers. Scale) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 463 Td (variable contribution the same way, then subtract INR 1,030,400 for 448 shifts. Both) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 446 Td (scenarios lose money. The paid policy alone does not solve excess capacity.) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 429 Td () Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 422 Td (These scenarios assume stable demand, costs and capacity. The waiver effect faded, so) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 405 Td (recent averages may overstate future free orders. A full rollout could change) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 388 Td (congestion.) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 371 Td () Tj ET
+BT 0 .42 .39 rg /B 14 Tf 48 364 Td (How much confidence to place in demand estimates) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 340 Td (Four rolling tests gave the previous week a mean absolute error of 55 orders \(1.54%) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 323 Td (WAPE\), versus 89.1 \(2.50%\) for the four-week mean. Both use the trial mix. Four tests) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 306 Td (are too few to establish a reliable winner.) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 289 Td () Tj ET
+BT 0 .42 .39 rg /B 14 Tf 48 282 Td (Bengaluru pilot   /   four-week review) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 258 Td (Week 1    Match similar areas and record paid demand, on-time delivery and rider costs.) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 241 Td () Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 234 Td (Week 2    Reduce overlapping shifts in pilot areas. Keep comparison areas unchanged.) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 217 Td () Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 210 Td (Week 3    Track lost orders, route length, daytime sales and actual staffing savings.) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 193 Td () Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 186 Td (Week 4    Expand only if contribution after store costs is positive and on-time delivery) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 169 Td (holds at or above the local baseline. Restore coverage if service deteriorates.) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 152 Td () Tj ET
+endstream
+endobj
 xref
-0 18
+0 20
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000149 00000 n 
-0000000219 00000 n 
-0000000294 00000 n 
-0000000362 00000 n 
-0000000505 00000 n 
-0000003561 00000 n 
-0000003704 00000 n 
-0000007331 00000 n 
-0000007476 00000 n 
-0000011085 00000 n 
-0000011230 00000 n 
-0000015698 00000 n 
-0000015843 00000 n 
-0000018002 00000 n 
-0000018147 00000 n 
+0000000156 00000 n 
+0000000226 00000 n 
+0000000301 00000 n 
+0000000369 00000 n 
+0000000512 00000 n 
+0000003923 00000 n 
+0000004066 00000 n 
+0000007691 00000 n 
+0000007836 00000 n 
+0000011446 00000 n 
+0000011591 00000 n 
+0000016057 00000 n 
+0000016202 00000 n 
+0000018359 00000 n 
+0000018504 00000 n 
+0000020705 00000 n 
+0000020850 00000 n 
 trailer
-<< /Size 18 /Root 1 0 R >>
+<< /Size 20 /Root 1 0 R >>
 startxref
-20350
+24635
 %%EOF
