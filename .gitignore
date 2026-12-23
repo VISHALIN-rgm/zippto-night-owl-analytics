@@ -2,6 +2,11 @@ __pycache__/
 *.py[cod]
 .venv/
 .ipynb_checkpoints/
-data/
+raw/
+data/*
+!data/dashboard.csv.gz
+!data/cohorts.csv
+!data/experiment.csv
+!data/economics.csv
 .env
 .streamlit/secrets.toml

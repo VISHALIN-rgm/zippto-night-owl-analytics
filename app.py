@@ -15,10 +15,10 @@ st.markdown("""<style>
 </style>""",unsafe_allow_html=True)
 @st.cache_data
 def load():
- return pd.read_csv('dashboard.csv.gz')
+ return pd.read_csv('data/dashboard.csv.gz')
 data=load()
 night=data[data.hr<4]
-exp=pd.read_csv('experiment.csv')
+exp=pd.read_csv('data/experiment.csv')
 teal,red,blue='#008877','#dc5741','#5276c4'
 def hero(tag,title,detail):
  st.markdown(f'<div class="hero"><b>ZIPPTO &nbsp; / &nbsp; {tag}</b><h1>{title}</h1><p>{detail}</p></div>',unsafe_allow_html=True)
@@ -42,8 +42,8 @@ baseline=weekly[-4:].mean()
 st.sidebar.title('☾  Night Owl')
 st.sidebar.caption('28 Sep – 22 Nov 2026 · IST')
 page=st.sidebar.radio('Workspace',['Overview','Unit economics','Fee experiment','Customers','Forecast','Ask the data'])
-st.sidebar.download_button('Download CFO report',Path('report.pdf').read_bytes(),'NightOwl.pdf')
-st.sidebar.download_button('12 answers + SQL',Path('answers.csv').read_bytes(),'answers.csv')
+st.sidebar.download_button('Download CFO report',Path('reports/report.pdf').read_bytes(),'NightOwl.pdf')
+st.sidebar.download_button('12 answers + SQL',Path('reports/answers.csv').read_bytes(),'answers.csv')
 if page in ['Overview','Unit economics','Customers']:
  x=data
  st.sidebar.subheader('Order filters')
@@ -139,7 +139,7 @@ elif page=='Customers':
  show(alt.Chart(segments).mark_bar(color=blue).encode(x='Visits:O',y='Buyers:Q',tooltip=list(segments.columns)),200)
  table(segments.round(2))
  st.subheader('Do night buyers order more by day?')
- c=pd.read_csv('cohorts.csv')
+ c=pd.read_csv('data/cohorts.csv')
  c.night=c.night.map({1:'Night buyers',0:'No night order'})
  table(c.rename(columns={'night':'Full cohort','assigned':'Users','daytime':'Day orders per user'}).round(4))
  st.caption('Full 42,000-user cohort, independent of filters. The observed difference is under 0.002 orders per user. Self-selection prevents a causal interpretation.')
@@ -155,7 +155,7 @@ elif page=='Forecast':
  st.write('Solid line shows observed demand. Dashed line connects week eight to the next four forecasts. The four-week mean smooths spikes. Compare with carrying forward the previous week.')
  table(pd.DataFrame({'Week':range(5,9),'Observed':weekly[4:],'Prior four mean':weekly[4:]-errors,'Previous week':weekly[3:7]}))
  st.caption('Four rolling one-step tests only. The weekly Student t interval assumes independent normal demand around a constant mean over the last four weeks. Trend or policy changes can invalidate it. It is not a four-week total interval.')
- from planning import plan
+ from src.planning import plan
  history,scores,cases=plan(data)
  st.subheader('Actual orders and one-week predictions')
  st.line_chart(history,y_label='Night orders',x_label='Launch week')
@@ -167,7 +167,7 @@ elif page=='Forecast':
  st.download_button('Download policy scenarios',cases.to_csv(index=False),'policy.csv')
  st.subheader('City stress test')
  st.write('Which cities could cover staffing if demand or rider costs changed? Both sliders apply to both policies. Set both to zero for the base case.')
- from planning import city_policy
+ from src.planning import city_policy
  left,right=st.columns(2)
  change=left.slider('Demand change (%)',-30,30,-5)
  extra=right.slider('Extra rider cost per delivery (₹)',0,15,3)
@@ -181,7 +181,7 @@ elif page=='Forecast':
  st.download_button('Download city comparison',impact.round(2).to_csv(),f'cities_demand_{change}_cost_{extra}.csv')
 
 else:
- from questions import answer
+ from src.questions import answer
  hero('ASK THE DATA','Explore the launch in plain English','Local question matching with live calculations. Defaults to night orders across all cities. No external AI service.')
  for prompt in ['Which city loses the most money?','Which city has the highest overall net GMV?','What if rider costs decrease by 10%?','How many orders to break even in Mumbai?','Should we discontinue free delivery?']:
   if st.button(prompt):st.session_state.setdefault('history',[]).append(prompt)
@@ -190,4 +190,3 @@ else:
  for prompt in st.session_state.get('history',[])[-5:]:
   st.chat_message('user').write(prompt)
   st.chat_message('assistant').text(answer(prompt,data,exp))
-

@@ -11,7 +11,7 @@ def plan(data):
         rows.append([label,len(a),round(len(a)*42000/size),round((a.cm+a.fixed).sum()*42000/size-n[n.wk>=5].fixed.sum())])
     return t,scores,pd.DataFrame(rows,columns=['Policy','Observed orders','Projected orders','Contribution (INR)'])
 if __name__=='__main__':
-    for frame in plan(pd.read_csv('dashboard.csv.gz')): print(frame)
+    for frame in plan(pd.read_csv('data/dashboard.csv.gz')): print(frame)
 
 def city_policy(data, demand_change=0, extra_rider_cost=0):
     """Allocate the network scenarios by store city at unchanged staffing."""

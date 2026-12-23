@@ -123,5 +123,4 @@ for j,obj in enumerate(objs,1):
  offsets.append(len(pdf));pdf+=f'{j} 0 obj\n{obj}\nendobj\n'
 start=len(pdf)
 pdf+=f'xref\n0 {len(objs)+1}\n0000000000 65535 f \n'+''.join(f'{v:010} 00000 n \n' for v in offsets)+f'trailer\n<< /Size {len(objs)+1} /Root 1 0 R >>\nstartxref\n{start}\n%%EOF'
-Path('report.pdf').write_bytes(pdf.encode('ascii'))
-
+Path('reports/report.pdf').write_bytes(pdf.encode('ascii'))

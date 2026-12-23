@@ -1,7 +1,8 @@
+from pathlib import Path
 import sys
 if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
 from streamlit.testing.v1 import AppTest
-a=AppTest.from_file("app.py",default_timeout=120).run()
+a=AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"),default_timeout=120).run()
 def check():
  assert not a.exception,a.exception
  print([x.value for x in a.metric])
@@ -25,9 +26,9 @@ for page in ['Unit economics','Fee experiment','Customers','Forecast','Ask the d
   for button in range(5):a.button[button].click().run();check()
 
 import pandas as pd
-from questions import answer
-data=pd.read_csv('dashboard.csv.gz')
-experiment=pd.read_csv('experiment.csv')
+from src.questions import answer
+data=pd.read_csv('data/dashboard.csv.gz')
+experiment=pd.read_csv('data/experiment.csv')
 for prompt,expected in [
  ('Which city loses the most money?', 'Gurugram ₹-265,379.95'),
  ('Which city has the worst margin per night order?', 'Hyderabad ₹-52.14'),
@@ -40,7 +41,7 @@ for prompt,expected in [
  print(result)
 
 
-from planning import city_policy, plan
+from src.planning import city_policy, plan
 base = city_policy(data)
 stress = city_policy(data, -5, 3)
 assert list(base.index[base.Paid > 0]) == ['Bengaluru', 'Mumbai']

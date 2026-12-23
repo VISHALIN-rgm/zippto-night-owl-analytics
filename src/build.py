@@ -51,8 +51,8 @@ print(q("select count(*),sum(o.city!=s.city) from orders o join stores s using(s
 print(q("select count(*) from (select order_id from orders group by order_id having count(distinct datetime(created_at,case when created_at like '%Z' then '+330 minutes' else '+0 minutes' end))>1)"))
 print(q("select arm,avg(fee),avg(fee=0) from f where hr<4 group by arm"))
 print(q("select arm,city,count(*) from users join customers using(customer_id) group by 1,2"))
-export('economics.csv','select city,band,hr,count(*) orders,sum(g) GMV,sum(d) discount,sum(fee) fees,sum(rev) revenue,sum(rider) rider,7*count(*) packaging,sum(fixed) store,sum(cm) margin,avg(cm) per_order from f group by 1,2,3')
-export('dashboard.csv.gz','select dense_rank() over(order by customer_id) buyer,city,band,hr,wk,arm,g,refund,timely,cm,rev,rider,fixed from f')
+export('data/economics.csv','select city,band,hr,count(*) orders,sum(g) GMV,sum(d) discount,sum(fee) fees,sum(rev) revenue,sum(rider) rider,7*count(*) packaging,sum(fixed) store,sum(cm) margin,avg(cm) per_order from f group by 1,2,3')
+export('data/dashboard.csv.gz','select dense_rank() over(order by customer_id) buyer,city,band,hr,wk,arm,g,refund,timely,cm,rev,rider,fixed from f')
 labels=['Delivered orders after cleaning (16 weeks)','Net GMV by city, ranked','Night share of deliveries','Average order value','On-time deliveries','Contribution per delivery','Lowest night contribution per delivery','Repeat rate among night buyers','Refunds as share of GMV','Duplicate rows removed','Raw UTC timestamps','Night orders per assigned user and lift']
 def display(i,rows):
  if i==11:
@@ -63,7 +63,7 @@ def display(i,rows):
   if i in (2,4,7,8):return f'{v:.2f}%'
   return f'INR {v:,.2f}'
  return ' | '.join(' '.join([*r[:-1],fmt(r[-1])]) for r in rows)
-with open('answers.csv','w',newline='') as file:
+with open('reports/answers.csv','w',newline='') as file:
  w=csv.writer(file);w.writerow(['Q','Question','Result','SQLite','Answer'])
  for i,s in enumerate(queries):
   rows=q(s)
@@ -81,9 +81,9 @@ for label,a,b in zip(['Pre orders','Conversion %','Orders/user','AOV','CM/user',
  diff=st.mean(b)-st.mean(a);se=math.sqrt(st.variance(a)/len(a)+st.variance(b)/len(b))
  results.append([label,st.mean(a),st.mean(b),diff,diff-1.96*se,diff+1.96*se,math.erfc(abs(diff/se)/math.sqrt(2))])
  tests.append(f'{label:14} {st.mean(a):8.3f} {st.mean(b):8.3f} {diff:8.3f}  [{diff-1.96*se:7.3f}, {diff+1.96*se:7.3f}] {math.erfc(abs(diff/se)/math.sqrt(2)):.4f}')
-with open('experiment.csv','w',newline='') as file:
+with open('data/experiment.csv','w',newline='') as file:
  w=csv.writer(file);w.writerow(['Metric','Control','Free','Change','Low','High','p']);w.writerows(results)
-export('cohorts.csv','select n>0 night,count(*) assigned,avg(coalesce(day,0)) daytime from users left join (select customer_id,count(*) day from f where hr>=4 group by 1) using(customer_id) group by 1')
+export('data/cohorts.csv','select n>0 night,count(*) assigned,avg(coalesce(day,0)) daytime from users left join (select customer_id,count(*) day from f where hr>=4 group by 1) using(customer_id) group by 1')
 print(*tests,sep='\n')
 print(q("select n>0,avg(coalesce(day,0)) from users left join (select customer_id,count(*) day from f where hr>=4 group by 1) using(customer_id) group by 1"))
-exec(Path('report.py').read_text())
+exec(Path(__file__).with_name('report.py').read_text(encoding='utf8'))
