@@ -1,6 +1,6 @@
 # Zippto Night Owl · Can midnight delivery pay for itself?
 
-**[Watch the 90-second walkthrough](https://raw.githubusercontent.com/VISHALIN-rgm/zippto-night-owl-analytics/main/assets/NightOwl-Narrated.mp4)** · MP4 with AI-generated English narration covering costs, the fee experiment and the Bengaluru pilot.
+**[Watch the 90-second walkthrough](https://zippto-night-owl-analytics-bv7zgz5q97juzeitnkftmb.streamlit.app/?view=demo)** · In-browser video with AI-generated English narration covering costs, the fee experiment and the Bengaluru pilot.
 
 [Explore the dashboard](https://zippto-night-owl-analytics-bv7zgz5q97juzeitnkftmb.streamlit.app/) · [Read the CFO report](reports/report.pdf) · [Follow the analysis](notebooks/Night_Owl_Analysis.ipynb) · [View all 12 SQL answers](reports/answers.csv)
 

@@ -39,6 +39,15 @@ def target(t,fee=0,rider=0):
  return math.ceil(t.fixed.sum()/v) if v>0 else None
 weekly=night.groupby('wk').size().to_numpy()
 baseline=weekly[-4:].mean()
+DASHBOARD_URL = 'https://zippto-night-owl-analytics-bv7zgz5q97juzeitnkftmb.streamlit.app/'
+REPORT_URL = 'https://github.com/VISHALIN-rgm/zippto-night-owl-analytics/blob/main/reports/report.pdf'
+if st.query_params.get('view') == 'demo':
+ st.title('Zippto Night Owl')
+ st.caption('90-second walkthrough · AI-generated English narration')
+ st.video('assets/NightOwl-Narrated.mp4')
+ st.markdown(f'[Explore the dashboard]({DASHBOARD_URL}) · [Read the CFO report]({REPORT_URL})')
+ st.stop()
+
 st.sidebar.title('☾  Night Owl')
 st.sidebar.caption('28 Sep – 22 Nov 2026 · IST')
 tour = st.sidebar.toggle('60-second tour', value=False)
@@ -57,7 +66,8 @@ if tour:
  st.info(f'**{question}**  {hint}')
 else:
  page=st.sidebar.radio('Workspace',['Overview','Unit economics','Fee experiment','Customers','Forecast','Ask the data'])
-st.sidebar.download_button('Download CFO report',Path('reports/report.pdf').read_bytes(),'NightOwl.pdf')
+st.sidebar.link_button('Read CFO report', REPORT_URL)
+st.sidebar.link_button('Watch 90-second demo', DASHBOARD_URL + '?view=demo')
 st.sidebar.download_button('12 answers + SQL',Path('reports/answers.csv').read_bytes(),'answers.csv')
 if page in ['Overview','Unit economics','Customers']:
  x=data
