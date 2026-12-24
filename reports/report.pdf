@@ -18,14 +18,14 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 3 0 R /B 4 0 R /M 5 0 R >> >> /Contents 7 0 R >>
 endobj
 7 0 obj
-<< /Length 3360 >>
+<< /Length 3325 >>
 stream
 BT 0 .42 .39 rg /B 10 Tf 48 786 Td (ZIPPTO    /    NIGHT OWL                                      CFO MEMO    /    01) Tj ET
 BT .06 .12 .22 rg /B 23 Tf 48 752 Td (Keep the fee. Narrow the night pilot.) Tj ET
 BT 0 .42 .39 rg /B 14 Tf 48 706 Td (INR 631,513 lost in eight weeks) Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 682 Td (Pause expansion. Retain a paid pilot in Bengaluru and test fewer overlapping stores in) Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 665 Td (Mumbai. Consolidate Hyderabad and Gurugram only where the overnight staffing bill can) Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 648 Td (actually be avoided. Review after four weeks.) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 682 Td (Pause expansion. Keep the INR 25 fee and run a four-week Bengaluru pilot with fewer) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 665 Td (overlapping night shifts. Review Mumbai, Hyderabad and Gurugram coverage using the) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 648 Td (pilot's results.) Tj ET
 BT .06 .12 .22 rg /R 11 Tf 48 631 Td () Tj ET
 BT 0 .42 .39 rg /B 14 Tf 48 624 Td (1    Store coverage costs more than orders earn) Tj ET
 BT .06 .12 .22 rg /R 11 Tf 48 600 Td (Each night order generates INR 48.71 before store costs. The network handles 32.7 orders) Tj ET
@@ -103,7 +103,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 3 0 R /B 4 0 R /M 5 0 R >> >> /Contents 11 0 R >>
 endobj
 11 0 obj
-<< /Length 3558 >>
+<< /Length 3793 >>
 stream
 BT 0 .42 .39 rg /B 10 Tf 48 786 Td (ZIPPTO    /    NIGHT OWL                                      ECONOMICS    /    03) Tj ET
 BT .06 .12 .22 rg /B 23 Tf 48 752 Td (Night orders earn less at every stage) Tj ET
@@ -127,21 +127,22 @@ BT .06 .12 .22 rg /R 11 Tf 48 437 Td (Cross 16 enabled stores with 56 dates and 
 BT .06 .12 .22 rg /R 11 Tf 48 420 Td (within each store-date. Charge any empty shifts directly to city and network totals. All) Tj ET
 BT .06 .12 .22 rg /R 11 Tf 48 403 Td (896 shifts had orders. See economics.csv for each city and IST hour.) Tj ET
 BT .06 .12 .22 rg /R 11 Tf 48 386 Td () Tj ET
-BT 0 .42 .39 rg /B 14 Tf 48 379 Td (Night results by city) Tj ET
-BT .06 .12 .22 rg /M 10 Tf 48 355 Td (City                  Orders       CM/order       Total CM) Tj ET
-BT .06 .12 .22 rg /M 10 Tf 48 338 Td (Bengaluru             10,070          -1.77        -17,816) Tj ET
-BT .06 .12 .22 rg /M 10 Tf 48 321 Td (Mumbai                 8,973          -9.41        -84,422) Tj ET
-BT .06 .12 .22 rg /M 10 Tf 48 304 Td (Gurugram               5,239         -50.65       -265,380) Tj ET
-BT .06 .12 .22 rg /M 10 Tf 48 287 Td (Hyderabad              5,061         -52.14       -263,896) Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 270 Td () Tj ET
-BT 0 .42 .39 rg /B 14 Tf 48 253 Td (Demand outlook and daytime overlap) Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 229 Td (Night buyers averaged 3.439 daytime orders versus 3.437 among other assigned users. This) Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 212 Td (comparison is observational and cannot establish incremental demand.) Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 195 Td () Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 188 Td (Weeks 5-8 recorded 3,538, 3,637, 3,567 and 3,538 orders. A flat four-week moving average) Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 171 Td (projects 3,570 per week for 23 Nov - 20 Dec, or 14,280 total. This short baseline) Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 154 Td (assumes the trial fee mix and coverage. Reforecast after any intervention.) Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 137 Td () Tj ET
+BT 0 .42 .39 rg /B 14 Tf 48 379 Td (Contribution margin per order since launch \(INR\)) Tj ET
+BT .06 .12 .22 rg /M 10 Tf 48 355 Td (City               Day/order   Night/order    Night orders   Night total CM) Tj ET
+BT .06 .12 .22 rg /M 10 Tf 48 338 Td (Bengaluru              96.98         -1.77          10,070          -17,816) Tj ET
+BT .06 .12 .22 rg /M 10 Tf 48 321 Td (Mumbai                 97.14         -9.41           8,973          -84,422) Tj ET
+BT .06 .12 .22 rg /M 10 Tf 48 304 Td (Gurugram               97.63        -50.65           5,239         -265,380) Tj ET
+BT .06 .12 .22 rg /M 10 Tf 48 287 Td (Hyderabad              97.14        -52.14           5,061         -263,896) Tj ET
+BT .06 .12 .22 rg /M 10 Tf 48 270 Td (All cities             97.17        -21.52          29,343         -631,513) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 253 Td () Tj ET
+BT 0 .42 .39 rg /B 14 Tf 48 236 Td (Demand outlook and daytime overlap) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 212 Td (Night buyers averaged 3.439 daytime orders versus 3.437 among other assigned users. This) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 195 Td (comparison is observational and cannot establish incremental demand.) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 178 Td () Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 171 Td (Weeks 5-8 recorded 3,538, 3,637, 3,567 and 3,538 orders. A flat four-week moving average) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 154 Td (projects 3,570 per week for 23 Nov - 20 Dec, or 14,280 total. This short baseline) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 137 Td (assumes the trial fee mix and coverage. Reforecast after any intervention.) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 120 Td () Tj ET
 endstream
 endobj
 12 0 obj
@@ -198,36 +199,37 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 3 0 R /B 4 0 R /M 5 0 R >> >> /Contents 15 0 R >>
 endobj
 15 0 obj
-<< /Length 2105 >>
+<< /Length 2241 >>
 stream
 BT 0 .42 .39 rg /B 10 Tf 48 786 Td (ZIPPTO    /    NIGHT OWL                                      SQLITE    /    05) Tj ET
 BT .06 .12 .22 rg /B 23 Tf 48 752 Td (Business answers   /   01 - 06) Tj ET
-BT 0 .42 .39 rg /B 14 Tf 48 706 Td (01   Delivered orders | 16 weeks) Tj ET
-BT .06 .12 .22 rg /B 11 Tf 48 682 Td (316981) Tj ET
-BT .06 .12 .22 rg /M 10 Tf 48 665 Td (select count\(*\) from clean) Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 648 Td () Tj ET
-BT 0 .42 .39 rg /B 14 Tf 48 633 Td (02   Net GMV ranked | INR) Tj ET
-BT .06 .12 .22 rg /B 11 Tf 48 609 Td (Bengaluru 32,123,771.74   /   Mumbai 29,164,027.49   /   Gurugram) Tj ET
-BT .06 .12 .22 rg /B 11 Tf 48 592 Td (17,017,372.66   /   Hyderabad 16,815,852.52) Tj ET
-BT .06 .12 .22 rg /M 10 Tf 48 575 Td (select city, round\(sum\(g-refund\),2\) from f group by city order by 2 desc) Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 558 Td () Tj ET
-BT 0 .42 .39 rg /B 14 Tf 48 543 Td (03   Night share | %) Tj ET
-BT .06 .12 .22 rg /B 11 Tf 48 519 Td (16.89) Tj ET
-BT .06 .12 .22 rg /M 10 Tf 48 502 Td (select 100.0*avg\(hr<4\) from f) Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 485 Td () Tj ET
-BT 0 .42 .39 rg /B 14 Tf 48 470 Td (04   GMV per order | INR) Tj ET
-BT .06 .12 .22 rg /B 11 Tf 48 446 Td (Day 575.30   /   Night 475.08) Tj ET
-BT .06 .12 .22 rg /M 10 Tf 48 429 Td (select band,avg\(g\) from f group by band) Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 412 Td () Tj ET
-BT 0 .42 .39 rg /B 14 Tf 48 397 Td (05   On time | %) Tj ET
-BT .06 .12 .22 rg /B 11 Tf 48 373 Td (Day 66.58   /   Night 80.31) Tj ET
-BT .06 .12 .22 rg /M 10 Tf 48 356 Td (select band,100*avg\(timely\) from f group by band) Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 339 Td () Tj ET
-BT 0 .42 .39 rg /B 14 Tf 48 324 Td (06   Contribution per order | INR) Tj ET
-BT .06 .12 .22 rg /B 11 Tf 48 300 Td (Day 97.17   /   Night -21.52) Tj ET
-BT .06 .12 .22 rg /M 10 Tf 48 283 Td (select band,\(sum\(cm\)-case when band='Night' then \(select 2300*count\(*\) from) Tj ET
-BT .06 .12 .22 rg /M 10 Tf 48 266 Td (slots where n=0\) else 0 end\)/count\(*\) from f group by band) Tj ET
-BT .06 .12 .22 rg /R 11 Tf 48 249 Td () Tj ET
+BT .06 .12 .22 rg /R 10 Tf 48 706 Td (The tables clean, f, slots, users and u used in these queries are defined in src/build.py.) Tj ET
+BT 0 .42 .39 rg /B 14 Tf 48 682 Td (01   Delivered orders | 16 weeks) Tj ET
+BT .06 .12 .22 rg /B 11 Tf 48 658 Td (316981) Tj ET
+BT .06 .12 .22 rg /M 10 Tf 48 641 Td (select count\(*\) from clean) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 624 Td () Tj ET
+BT 0 .42 .39 rg /B 14 Tf 48 609 Td (02   Net GMV ranked | INR) Tj ET
+BT .06 .12 .22 rg /B 11 Tf 48 585 Td (Bengaluru 32,123,771.74   /   Mumbai 29,164,027.49   /   Gurugram) Tj ET
+BT .06 .12 .22 rg /B 11 Tf 48 568 Td (17,017,372.66   /   Hyderabad 16,815,852.52) Tj ET
+BT .06 .12 .22 rg /M 10 Tf 48 551 Td (select city, round\(sum\(g-refund\),2\) from f group by city order by 2 desc) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 534 Td () Tj ET
+BT 0 .42 .39 rg /B 14 Tf 48 519 Td (03   Night share | %) Tj ET
+BT .06 .12 .22 rg /B 11 Tf 48 495 Td (16.89) Tj ET
+BT .06 .12 .22 rg /M 10 Tf 48 478 Td (select 100.0*avg\(hr<4\) from f) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 461 Td () Tj ET
+BT 0 .42 .39 rg /B 14 Tf 48 446 Td (04   GMV per order | INR) Tj ET
+BT .06 .12 .22 rg /B 11 Tf 48 422 Td (Day 575.30   /   Night 475.08) Tj ET
+BT .06 .12 .22 rg /M 10 Tf 48 405 Td (select band,avg\(g\) from f group by band) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 388 Td () Tj ET
+BT 0 .42 .39 rg /B 14 Tf 48 373 Td (05   On time | %) Tj ET
+BT .06 .12 .22 rg /B 11 Tf 48 349 Td (Day 66.58   /   Night 80.31) Tj ET
+BT .06 .12 .22 rg /M 10 Tf 48 332 Td (select band,100*avg\(timely\) from f group by band) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 315 Td () Tj ET
+BT 0 .42 .39 rg /B 14 Tf 48 300 Td (06   Contribution per order | INR) Tj ET
+BT .06 .12 .22 rg /B 11 Tf 48 276 Td (Day 97.17   /   Night -21.52) Tj ET
+BT .06 .12 .22 rg /M 10 Tf 48 259 Td (select band,\(sum\(cm\)-case when band='Night' then \(select 2300*count\(*\) from) Tj ET
+BT .06 .12 .22 rg /M 10 Tf 48 242 Td (slots where n=0\) else 0 end\)/count\(*\) from f group by band) Tj ET
+BT .06 .12 .22 rg /R 11 Tf 48 225 Td () Tj ET
 endstream
 endobj
 16 0 obj
@@ -325,20 +327,20 @@ xref
 0000000301 00000 n 
 0000000369 00000 n 
 0000000512 00000 n 
-0000003923 00000 n 
-0000004066 00000 n 
-0000007691 00000 n 
-0000007836 00000 n 
-0000011446 00000 n 
-0000011591 00000 n 
-0000016057 00000 n 
-0000016202 00000 n 
-0000018359 00000 n 
-0000018504 00000 n 
-0000020705 00000 n 
-0000020850 00000 n 
+0000003888 00000 n 
+0000004031 00000 n 
+0000007656 00000 n 
+0000007801 00000 n 
+0000011646 00000 n 
+0000011791 00000 n 
+0000016257 00000 n 
+0000016402 00000 n 
+0000018695 00000 n 
+0000018840 00000 n 
+0000021041 00000 n 
+0000021186 00000 n 
 trailer
 << /Size 20 /Root 1 0 R >>
 startxref
-24635
+24971
 %%EOF

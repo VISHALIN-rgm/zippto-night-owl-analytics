@@ -21,7 +21,7 @@ def mono(t):
  for row in t.splitlines():line(row,10,'M')
 page('Keep the fee. Narrow the night pilot.','CFO MEMO')
 head('INR 631,513 lost in eight weeks')
-para('Pause expansion. Retain a paid pilot in Bengaluru and test fewer overlapping stores in Mumbai. Consolidate Hyderabad and Gurugram only where the overnight staffing bill can actually be avoided. Review after four weeks.')
+para("Pause expansion. Keep the INR 25 fee and run a four-week Bengaluru pilot with fewer overlapping night shifts. Review Mumbai, Hyderabad and Gurugram coverage using the pilot's results.")
 head('1    Store coverage costs more than orders earn')
 para('Each night order generates INR 48.71 before store costs. The network handles 32.7 orders per store-night and needs 47.2 at the current mix to break even. Across 896 shifts, INR 2.06 million of fixed expense turns positive variable contribution into a loss of INR 21.52 per order. Day orders earn INR 97.17.')
 head('2    Two cities account for 84% of the loss')
@@ -65,12 +65,24 @@ Contribution                97.17           -21.52""")
 line('')
 para('Net revenue equals 22% of (GMV less discounts) plus fees. Deduct the hourly rider rate, INR 7 packaging and the store share. The supplied formula treats refunds separately in net GMV and refund rate. Figures round independently.')
 para('Cross 16 enabled stores with 56 dates and left join orders. Divide INR 2,300 by volume within each store-date. Charge any empty shifts directly to city and network totals. All 896 shifts had orders. See economics.csv for each city and IST hour.')
-head('Night results by city')
-mono("""City                  Orders       CM/order       Total CM
-Bengaluru             10,070          -1.77        -17,816
-Mumbai                 8,973          -9.41        -84,422
-Gurugram               5,239         -50.65       -265,380
-Hyderabad              5,061         -52.14       -263,896""")
+head('Contribution margin per order since launch (INR)')
+with open('data/economics.csv', newline='') as source:
+    hourly = list(csv.DictReader(source))
+
+def city_row(label, rows):
+    def totals(band):
+        selected = [r for r in rows if r['band'] == band]
+        return sum(int(r['orders']) for r in selected), sum(float(r['margin']) for r in selected)
+
+    day_n, day_cm = totals('Day')
+    night_n, night_cm = totals('Night')
+    mono(f'{label:<16}{day_cm/day_n:>12,.2f}{night_cm/night_n:>14,.2f}'
+         f'{night_n:>16,}{night_cm:>17,.0f}')
+
+mono(f'{"City":<16}{"Day/order":>12}{"Night/order":>14}{"Night orders":>16}{"Night total CM":>17}')
+for city in ('Bengaluru', 'Mumbai', 'Gurugram', 'Hyderabad'):
+    city_row(city, [r for r in hourly if r['city'] == city])
+city_row('All cities', hourly)
 line('')
 head('Demand outlook and daytime overlap')
 para('Night buyers averaged 3.439 daytime orders versus 3.437 among other assigned users. This comparison is observational and cannot establish incremental demand.')
@@ -89,6 +101,8 @@ para('Allocated CM includes shared store expenses. Those shares depend on other 
 names=['Delivered orders | 16 weeks','Net GMV ranked | INR','Night share | %','GMV per order | INR','On time | %','Contribution per order | INR','Lowest night contribution | INR','Repeat night buyers | %','Refunded GMV | %','Duplicate rows','Raw UTC timestamps','Free / control / lift %']
 for i,s in enumerate(queries):
  if i in (0,6):page('Business answers   /   '+('01 - 06' if not i else '07 - 12'),'SQLITE')
+ if i == 0:
+  line('The tables clean, f, slots, users and u used in these queries are defined in src/build.py.', 10, step=24)
  head(f'{i+1:02}   '+names[i])
  for row in textwrap.wrap('   /   '.join(' '.join(f'{v:,.6f}' if i==11 else f'{v:,.2f}' if isinstance(v,float) else str(v) for v in r) for r in q(s)),75):line(row,11,'B')
  for row in textwrap.wrap(s,78,break_on_hyphens=False):mono(row)
